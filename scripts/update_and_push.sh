@@ -66,6 +66,32 @@ if [[ "${IPTV_PROBE_UDPXY:-1}" == "1" ]] && [[ -f scripts/probe_udpxy.py ]]; the
     fi
 fi
 
+# 同步生成并原子上传 xg.325218.xyz/iptv.html 数据文件（失败不阻塞 GitHub 推送）
+if [[ "${IPTV_SYNC_XG:-1}" == "1" ]] && [[ -f scripts/export_xg_json.py ]]; then
+    if "$PYTHON_BIN" scripts/export_xg_json.py --repo-dir "$REPO_DIR" --out "$REPO_DIR/web/iptv_data.json"; then
+        HK_KEY="${HK_SSH_KEY:-/root/.ssh/id_hk129}"
+        HK_HOST="${HK_SSH_HOST:-129.226.191.86}"
+        HK_PORT="${HK_SSH_PORT:-57228}"
+        HK_DIR="${HK_WEB_DIR:-/home/wwwroot/3DCEList}"
+        if [[ -f "$HK_KEY" ]]; then
+            rm -f /tmp/iptv_hk_upload.err
+            if scp -q -i "$HK_KEY" -P "$HK_PORT" -o StrictHostKeyChecking=no -o ConnectTimeout=10 \
+                "$REPO_DIR/web/iptv_data.json" "root@${HK_HOST}:${HK_DIR}/.iptv_data.json.tmp" 2>/tmp/iptv_hk_upload.err \
+               && scp -q -i "$HK_KEY" -P "$HK_PORT" -o StrictHostKeyChecking=no -o ConnectTimeout=10 \
+                "$REPO_DIR/web/iptv.html" "root@${HK_HOST}:${HK_DIR}/.iptv.html.tmp" 2>>/tmp/iptv_hk_upload.err \
+               && ssh -i "$HK_KEY" -p "$HK_PORT" -o StrictHostKeyChecking=no -o ConnectTimeout=10 \
+                "root@${HK_HOST}" "chmod 644 '${HK_DIR}/.iptv_data.json.tmp' '${HK_DIR}/.iptv.html.tmp' && mv -f '${HK_DIR}/.iptv_data.json.tmp' '${HK_DIR}/iptv_data.json' && mv -f '${HK_DIR}/.iptv.html.tmp' '${HK_DIR}/iptv.html'"; then
+                echo "[ok] 已同步 xg.325218.xyz/iptv.html"
+            else
+                echo "[warn] 同步 xg.325218.xyz 失败: $(head -n 2 /tmp/iptv_hk_upload.err 2>/dev/null || true)"
+            fi
+            rm -f /tmp/iptv_hk_upload.err
+        fi
+    else
+        echo "[warn] export_xg_json.py 执行失败"
+    fi
+fi
+
 # 检查播放列表是否有变化
 if git diff --quiet playlists/ status.json report.md README.md udpxy_status.json udpxy_report.md; then
     echo "[ok] 无实质变更，无需推送"
