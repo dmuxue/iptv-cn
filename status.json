@@ -1,21 +1,21 @@
 {
   "version": "1.1.1",
-  "updated_at": "2026-12-23 12:54:48 +08:00",
+  "updated_at": "2026-12-23 16:32:38 +08:00",
   "probe_env": "centos-jiangsu-telecom",
   "candidates": 2483,
-  "alive_total": 528,
-  "pass_rate": 21.3,
-  "avg_ttfb_ms": 830,
-  "avg_speed_kbps": 2861.3,
+  "alive_total": 468,
+  "pass_rate": 18.8,
+  "avg_ttfb_ms": 719,
+  "avg_speed_kbps": 3032.4,
   "counts": {
-    "hmt_channels": 22,
-    "hmt_lines": 29,
-    "mainland_channels": 360,
-    "mainland_lines": 447,
-    "overseas_channels": 1,
-    "overseas_lines": 1,
-    "combined_lines": 476,
-    "fast_lines": 382
+    "hmt_channels": 14,
+    "hmt_lines": 17,
+    "mainland_channels": 332,
+    "mainland_lines": 413,
+    "overseas_channels": 2,
+    "overseas_lines": 2,
+    "combined_lines": 430,
+    "fast_lines": 346
   },
   "sources": {
     "local-8081-hmt": {
@@ -75,7 +75,7 @@
     },
     "hujingguang-chinaiptv": {
       "status": "ok",
-      "raw": 61,
+      "raw": 60,
       "kept": 32
     },
     "yuechan-live": {
@@ -120,14 +120,14 @@
     }
   },
   "top_errors": {
-    "url_err": 1162,
-    "err": 231,
-    "http_404": 166,
-    "http_403": 107,
-    "timeout": 61,
-    "invalid_media": 43,
+    "url_err": 1160,
+    "err": 238,
+    "http_404": 160,
+    "timeout": 118,
+    "http_403": 106,
+    "invalid_media": 41,
     "http_660": 29,
-    "http_502": 26,
+    "http_502": 25,
     "http_473": 24,
     "hls_bad_seg": 17
   }
