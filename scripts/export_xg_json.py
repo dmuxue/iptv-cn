@@ -81,8 +81,8 @@ TAB_SPECS = [
     {
         "id": "udpxy",
         "label": "内网 udpxy",
-        "title": "内网 udpxy 专线（江苏电信）",
-        "desc": "经 10.0.0.1:8888 转发的江苏电信组播频道，零卡顿低延迟，仅限家庭内网播放。",
+        "title": "内网 udpxy 专线",
+        "desc": "经 10.0.0.1:8888 转发的组播频道，零卡顿低延迟，仅限家庭内网播放。",
         "file": "udpxy.m3u",
         "m3u_url": f"{RAW_BASE}/udpxy.m3u",
         "txt_url": f"{RAW_BASE}/udpxy.txt",

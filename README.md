@@ -19,7 +19,7 @@
 | **港澳台地区** | 港澳台·香港 / 港澳台·澳门 / 港澳台·台湾 | `https://raw.githubusercontent.com/dmuxue/iptv-cn/main/playlists/hmt.m3u` | `https://raw.githubusercontent.com/dmuxue/iptv-cn/main/playlists/hmt.txt` |
 | **大陆地区** | 央视 / 卫视 / 数字付费 / 体育 / 少儿教育 / 地方 / 其他 | `https://raw.githubusercontent.com/dmuxue/iptv-cn/main/playlists/mainland.m3u` | `https://raw.githubusercontent.com/dmuxue/iptv-cn/main/playlists/mainland.txt` |
 | **海外中文** | 独立拆分的海外中文频道（不混入港澳台/大陆） | `https://raw.githubusercontent.com/dmuxue/iptv-cn/main/playlists/overseas_zh.m3u` | `https://raw.githubusercontent.com/dmuxue/iptv-cn/main/playlists/overseas_zh.txt` |
-| **内网 udpxy 专线（江苏电信）** | 仅限内网 `10.0.0.1:8888` 可播，独立文件不混入公网列表 | `https://raw.githubusercontent.com/dmuxue/iptv-cn/main/playlists/udpxy.m3u` | `https://raw.githubusercontent.com/dmuxue/iptv-cn/main/playlists/udpxy.txt` |
+| **内网 udpxy 专线** | 仅限内网 `10.0.0.1:8888` 可播，独立文件不混入公网列表 | `https://raw.githubusercontent.com/dmuxue/iptv-cn/main/playlists/udpxy.m3u` | `https://raw.githubusercontent.com/dmuxue/iptv-cn/main/playlists/udpxy.txt` |
 
 - 详细检测报告：[report.md](report.md)
 - 内网 udpxy 实测报告：[udpxy_report.md](udpxy_report.md)
