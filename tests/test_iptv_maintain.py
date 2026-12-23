@@ -21,7 +21,7 @@ class TestIptvMaintain(unittest.TestCase):
             "hk_keywords": [".hk@", "hong kong", "香港", "hoy tv", "rthk", "tvb", "凤凰"],
             "mo_keywords": [".mo@", "macau", "澳门", "lotus tv", "莲花"],
             "tw_keywords": [".tw@", "taiwan", "台湾", "tvbs", "dali tv", "大立"],
-            "overseas_keywords": ["ntd tv", "voa tv"],
+            "overseas_keywords": ["tv brics chinese", "abn china"],
             "name_aliases": {
                 "Lotus TV": "澳门莲花卫视",
                 "RTHK TV 31": "港台电视31",
@@ -96,9 +96,18 @@ class TestIptvMaintain(unittest.TestCase):
         self.assertEqual(e_ws.region, "mainland")
         self.assertEqual(e_ws.subgroup, "大陆·卫视")
 
-        e_ov = im.ChannelEntry(name="NTD TV Asia-Pacific", url="https://live.ntdtv.com/playlist.m3u8", source="t")
+        e_ov = im.ChannelEntry(name="TV BRICS Chinese", url="https://chibrics.mediacdn.ru/cdn/brics/chinese/playlist.m3u8", source="t")
         self.assertTrue(im.classify_entry(e_ov, self.rules))
         self.assertEqual(e_ov.region, "overseas")
+
+        # 永久屏蔽：新唐人 / NTD TV
+        rules_block = dict(self.rules, exclude_name_patterns=self.rules["exclude_name_patterns"] + ["新唐人", r"\bntd\b", "ntdtv"])
+        for ntd_name, ntd_url in [
+            ("新唐人亚太台", "https://live.ntdtv.com/aplive200/playlist.m3u8"),
+            ("NTD TV Asia-Pacific", "https://example.com/live.m3u8"),
+        ]:
+            e_ntd = im.ChannelEntry(name=ntd_name, url=ntd_url, source="t")
+            self.assertFalse(im.classify_entry(e_ntd, rules_block), f"should block {ntd_name}")
 
         e_lan = im.ChannelEntry(name="CCTV1HD", url="http://10.0.0.1:8888/rtp/239.49.8.19:9614", source="t")
         self.assertFalse(im.classify_entry(e_lan, self.rules))

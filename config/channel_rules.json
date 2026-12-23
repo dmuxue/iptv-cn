@@ -21,6 +21,9 @@
     "群号",
     "更新说明",
     "wion",
+    "新唐人",
+    "\\bntd\\b",
+    "ntdtv",
     "^\\d{4}年?春晚",
     "^春晚\\d{4}",
     "\\badult\\b",
@@ -58,6 +61,7 @@
     "bee\\.188766\\.xyz",
     "beesport\\.net",
     "live\\.metshop\\.top/huya/",
+    "ntdtv\\.com",
     "adult",
     "porn"
   ],
