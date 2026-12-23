@@ -51,15 +51,30 @@ fi
 
 rm -rf "$BACKUP_DIR"
 
+# 同步检测内网 udpxy 专线（独立输出 playlists/udpxy.{m3u,txt}，失败不阻塞公网列表推送）
+if [[ "${IPTV_PROBE_UDPXY:-1}" == "1" ]] && [[ -f scripts/probe_udpxy.py ]]; then
+    if ! "$PYTHON_BIN" scripts/probe_udpxy.py \
+        --repo-dir "$REPO_DIR" \
+        --udpxy "${UDPXY_BASE:-http://10.0.0.1:8888}" \
+        --proto rtp \
+        --workers 1 \
+        --gap 0.15 \
+        --retries 0 \
+        --timeout 2.8 \
+        --export-local /data/iptv/udpxy.m3u; then
+        echo "[warn] udpxy 探测未完成，保留旧 playlists/udpxy.*"
+    fi
+fi
+
 # 检查播放列表是否有变化
-if git diff --quiet playlists/ status.json report.md README.md; then
+if git diff --quiet playlists/ status.json report.md README.md udpxy_status.json udpxy_report.md; then
     echo "[ok] 无实质变更，无需推送"
     exit 0
 fi
 
 git config user.name "${GIT_AUTHOR_NAME:-dmuxue}"
 git config user.email "${GIT_AUTHOR_EMAIL:-dmuxue@gmail.com}"
-git add playlists/ status.json report.md README.md
+git add playlists/ status.json report.md README.md udpxy_status.json udpxy_report.md
 
 # 若只改了更新时间而播放列表没变，也可按需提交（此处保留完整状态追踪）
 COMMIT_MSG="chore: auto update playlists ($(date '+%Y-%m-%d %H:%M CST'))"

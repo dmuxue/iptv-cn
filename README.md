@@ -7,12 +7,7 @@
 ## 实时统计
 
 <!-- AUTO-STATS-START -->
-- 最近更新：`2026-12-23 16:32:38 +08:00`（探测节点：centos-jiangsu-telecom）
-- 候选线路：`2483` 条 → 可播通过：`468` 条（通过率 `18.8%`）
-- 港澳台地区：`14` 频道 / `17` 线路
-- 大陆地区：`332` 频道 / `413` 线路
-- 海外中文（独立文件）：`2` 频道 / `2` 线路
-- 平均首包延迟：`719 ms`｜平均探测带宽：`3032.4 KB/s`
+- 待首次全量检测后自动填入
 <!-- AUTO-STATS-END -->
 
 ## 订阅地址（GitHub Raw）
@@ -24,9 +19,11 @@
 | **港澳台地区** | 港澳台·香港 / 港澳台·澳门 / 港澳台·台湾 | `https://raw.githubusercontent.com/dmuxue/iptv-cn/main/playlists/hmt.m3u` | `https://raw.githubusercontent.com/dmuxue/iptv-cn/main/playlists/hmt.txt` |
 | **大陆地区** | 央视 / 卫视 / 数字付费 / 体育 / 少儿教育 / 地方 / 其他 | `https://raw.githubusercontent.com/dmuxue/iptv-cn/main/playlists/mainland.m3u` | `https://raw.githubusercontent.com/dmuxue/iptv-cn/main/playlists/mainland.txt` |
 | **海外中文** | 独立拆分的海外中文频道（不混入港澳台/大陆） | `https://raw.githubusercontent.com/dmuxue/iptv-cn/main/playlists/overseas_zh.m3u` | `https://raw.githubusercontent.com/dmuxue/iptv-cn/main/playlists/overseas_zh.txt` |
+| **内网 udpxy 专线（江苏电信）** | 仅限内网 `10.0.0.1:8888` 可播，独立文件不混入公网列表 | `https://raw.githubusercontent.com/dmuxue/iptv-cn/main/playlists/udpxy.m3u` | `https://raw.githubusercontent.com/dmuxue/iptv-cn/main/playlists/udpxy.txt` |
 
 - 详细检测报告：[report.md](report.md)
-- 结构化状态数据：[status.json](status.json)
+- 内网 udpxy 实测报告：[udpxy_report.md](udpxy_report.md)
+- 结构化状态数据：[status.json](status.json)｜[udpxy_status.json](udpxy_status.json)
 
 ## 分类结构
 
