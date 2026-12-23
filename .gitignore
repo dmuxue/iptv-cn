@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+*.bak*
+*.log
+*.tmp
+.env
+.env.*
+/tmp/

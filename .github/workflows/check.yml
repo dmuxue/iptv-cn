@@ -1,0 +1,33 @@
+name: Manual IPTV Check
+
+# 注意：国内电信/联通组播中继源（udpxy）在 GitHub 海外 runner 上无法直连测速，
+# 因此主力定时检测与自动推送运行在国内主机 cron（scripts/update_and_push.sh）。
+# 本工作流仅保留手动触发，用于检查代码单元测试或在海外视角抽检线上源。
+on:
+  workflow_dispatch:
+    inputs:
+      run_unit_tests:
+        description: "仅运行单元测试"
+        required: false
+        default: "true"
+        type: choice
+        options:
+          - "true"
+          - "false"
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile check
+        run: python -m py_compile scripts/iptv_maintain.py tests/test_iptv_maintain.py
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Remote probe dry-run (optional)
+        if: ${{ github.event.inputs.run_unit_tests == 'false' }}
+        run: python scripts/iptv_maintain.py --no-local --limit 100 --dry-run --probe-env github-actions-overseas

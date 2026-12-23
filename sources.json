@@ -1,0 +1,132 @@
+{
+  "version": "1.1.0",
+  "epg_urls": [
+    "http://epg.51zmt.top:8000/e.xml",
+    "https://epg.pw/xmltv/epg_CN.xml",
+    "https://raw.githubusercontent.com/gnodgl/IPTV/refs/heads/master/EPG.xml"
+  ],
+  "local_sources": [
+    {
+      "name": "local-8081-hmt",
+      "path": "/data/iptv/hmt.m3u",
+      "hint_region": "auto",
+      "only_chinese": true
+    },
+    {
+      "name": "local-8081-hmt-geo",
+      "path": "/data/iptv/hmt-geo.m3u",
+      "hint_region": "hmt",
+      "only_chinese": false
+    },
+    {
+      "name": "local-8081-speed1",
+      "path": "/data/iptv/speed1.m3u",
+      "hint_region": "mainland",
+      "only_chinese": false
+    },
+    {
+      "name": "local-8081-all-zh",
+      "path": "/data/iptv/all.m3u",
+      "hint_region": "auto",
+      "only_chinese": true
+    },
+    {
+      "name": "local-8081-sports-zh",
+      "path": "/data/iptv/sports.m3u",
+      "hint_region": "auto",
+      "only_chinese": true
+    },
+    {
+      "name": "local-xteve-iptv",
+      "path": "/volume1/docker/xteve/m3u/iptv.m3u",
+      "hint_region": "mainland",
+      "only_chinese": false
+    }
+  ],
+  "remote_sources": [
+    {
+      "name": "suxuang-myiptv",
+      "url": "https://raw.githubusercontent.com/suxuang/myIPTV/main/ipv4.m3u",
+      "hint_region": "auto",
+      "only_chinese": false
+    },
+    {
+      "name": "guovin-iptv-api",
+      "url": "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/result.m3u",
+      "hint_region": "auto",
+      "only_chinese": false
+    },
+    {
+      "name": "vbskycn-iptv4",
+      "url": "https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.m3u",
+      "hint_region": "auto",
+      "only_chinese": false
+    },
+    {
+      "name": "wwb521-live",
+      "url": "https://raw.githubusercontent.com/wwb521/live/main/tv.m3u",
+      "hint_region": "auto",
+      "only_chinese": false
+    },
+    {
+      "name": "kimentanm-aptv",
+      "url": "https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u",
+      "hint_region": "auto",
+      "only_chinese": false
+    },
+    {
+      "name": "hujingguang-chinaiptv",
+      "url": "https://raw.githubusercontent.com/hujingguang/ChinaIPTV/main/cnTV_AutoUpdate.m3u8",
+      "hint_region": "auto",
+      "only_chinese": false
+    },
+    {
+      "name": "yuechan-live",
+      "url": "https://raw.githubusercontent.com/YueChan/Live/main/IPTV.m3u",
+      "hint_region": "auto",
+      "only_chinese": false
+    },
+    {
+      "name": "zwc456baby-iptv-alive",
+      "url": "https://raw.githubusercontent.com/zwc456baby/iptv_alive/refs/heads/master/live.m3u",
+      "hint_region": "auto",
+      "only_chinese": false
+    },
+    {
+      "name": "kakaxi-zubo",
+      "url": "https://raw.githubusercontent.com/kakaxi-1/zubo/main/IPTV.txt",
+      "hint_region": "mainland",
+      "only_chinese": false
+    },
+    {
+      "name": "iptv-org-hk",
+      "url": "https://iptv-org.github.io/iptv/countries/hk.m3u",
+      "hint_region": "hk",
+      "only_chinese": false
+    },
+    {
+      "name": "iptv-org-mo",
+      "url": "https://iptv-org.github.io/iptv/countries/mo.m3u",
+      "hint_region": "mo",
+      "only_chinese": false
+    },
+    {
+      "name": "iptv-org-tw",
+      "url": "https://iptv-org.github.io/iptv/countries/tw.m3u",
+      "hint_region": "tw",
+      "only_chinese": false
+    },
+    {
+      "name": "iptv-org-cn",
+      "url": "https://iptv-org.github.io/iptv/countries/cn.m3u",
+      "hint_region": "mainland",
+      "only_chinese": false
+    },
+    {
+      "name": "iptv-org-zho",
+      "url": "https://iptv-org.github.io/iptv/languages/zho.m3u",
+      "hint_region": "auto",
+      "only_chinese": true
+    }
+  ]
+}

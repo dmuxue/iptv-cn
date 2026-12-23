@@ -1,0 +1,134 @@
+{
+  "version": "1.1.1",
+  "updated_at": "2026-12-23 12:54:48 +08:00",
+  "probe_env": "centos-jiangsu-telecom",
+  "candidates": 2483,
+  "alive_total": 528,
+  "pass_rate": 21.3,
+  "avg_ttfb_ms": 830,
+  "avg_speed_kbps": 2861.3,
+  "counts": {
+    "hmt_channels": 22,
+    "hmt_lines": 29,
+    "mainland_channels": 360,
+    "mainland_lines": 447,
+    "overseas_channels": 1,
+    "overseas_lines": 1,
+    "combined_lines": 476,
+    "fast_lines": 382
+  },
+  "sources": {
+    "local-8081-hmt": {
+      "status": "ok",
+      "raw": 84,
+      "kept": 84
+    },
+    "local-8081-hmt-geo": {
+      "status": "ok",
+      "raw": 11,
+      "kept": 8
+    },
+    "local-8081-speed1": {
+      "status": "ok",
+      "raw": 24,
+      "kept": 23
+    },
+    "local-8081-all-zh": {
+      "status": "ok",
+      "raw": 39,
+      "kept": 8
+    },
+    "local-8081-sports-zh": {
+      "status": "ok",
+      "raw": 4,
+      "kept": 0
+    },
+    "local-xteve-iptv": {
+      "status": "ok",
+      "raw": 134,
+      "kept": 134
+    },
+    "suxuang-myiptv": {
+      "status": "ok",
+      "raw": 1212,
+      "kept": 942
+    },
+    "guovin-iptv-api": {
+      "status": "ok",
+      "raw": 1616,
+      "kept": 1065
+    },
+    "vbskycn-iptv4": {
+      "status": "ok",
+      "raw": 321,
+      "kept": 53
+    },
+    "wwb521-live": {
+      "status": "ok",
+      "raw": 140,
+      "kept": 7
+    },
+    "kimentanm-aptv": {
+      "status": "ok",
+      "raw": 121,
+      "kept": 9
+    },
+    "hujingguang-chinaiptv": {
+      "status": "ok",
+      "raw": 61,
+      "kept": 32
+    },
+    "yuechan-live": {
+      "status": "ok",
+      "raw": 0,
+      "kept": 0
+    },
+    "zwc456baby-iptv-alive": {
+      "status": "ok",
+      "raw": 30,
+      "kept": 2
+    },
+    "kakaxi-zubo": {
+      "status": "ok",
+      "raw": 83,
+      "kept": 18
+    },
+    "iptv-org-hk": {
+      "status": "ok",
+      "raw": 18,
+      "kept": 8
+    },
+    "iptv-org-mo": {
+      "status": "ok",
+      "raw": 7,
+      "kept": 5
+    },
+    "iptv-org-tw": {
+      "status": "ok",
+      "raw": 31,
+      "kept": 17
+    },
+    "iptv-org-cn": {
+      "status": "ok",
+      "raw": 159,
+      "kept": 64
+    },
+    "iptv-org-zho": {
+      "status": "ok",
+      "raw": 203,
+      "kept": 4
+    }
+  },
+  "top_errors": {
+    "url_err": 1162,
+    "err": 231,
+    "http_404": 166,
+    "http_403": 107,
+    "timeout": 61,
+    "invalid_media": 43,
+    "http_660": 29,
+    "http_502": 26,
+    "http_473": 24,
+    "hls_bad_seg": 17
+  }
+}

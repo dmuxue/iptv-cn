@@ -1,0 +1,32 @@
+港澳台·香港,#genre#
+ANTENNA China & Hong Kong,https://live.antenna-tv.com/kitay/index.m3u8
+HOY TV,https://hoytv-live-stream.hoy.tv/ch77/index.m3u8
+HOY TV,http://r.jdshipin.com/sFw4S
+HOY 资讯台,https://hoytv-live-stream.hoy.tv/ch78/index.m3u8
+TVB Plus,http://r.jdshipin.com/Nr5jq
+TVB星河,http://r.jdshipin.com/Voac4
+ViuTV,http://r.jdshipin.com/vSJvl
+ViuTV,http://r.jdshipin.com/TcKr2
+凤凰卫视中文台,http://101.35.240.114:88/phenix.php?id=fhzw
+凤凰卫视中文台,http://43.152.224.209/qctv.fengshows.cn/live/0701pcc72.flv
+凤凰卫视资讯台,http://43.152.224.209/qctv.fengshows.cn/live/0701pin72.flv
+凤凰卫视资讯台,http://101.35.240.114:88/phenix.php?id=fhzx
+凤凰卫视香港台,http://101.35.240.114:88/phenix.php?id=fhhk
+宠物俱乐部TV,https://petclub-samsungaus.amagi.tv/playlist.m3u8
+明珠台,http://r.jdshipin.com/jUx8K
+港台电视32,https://cdn5.163189.xyz/live/rthk32/stream.m3u8
+环球电视,http://utv1.hqtvzb.com:9999/hls/world.m3u8
+美亚C+,http://ottproxy2.ist.ooo/livehls/MOB-U1-NO/03.m3u8
+翡翠台,http://r.jdshipin.com/62WM7
+翡翠台,http://r.jdshipin.com/qrfbg
+香港国际财经台,https://hoytv-live-stream.hoy.tv/ch76/index-fhd.m3u8
+
+港澳台·台湾,#genre#
+TVBS 亚洲台,http://38.64.72.148/hls/modn/list/4005/playlist.m3u8
+人间卫视,http://61.216.67.119:1935/bltvhd/bltv1/chunklist_w1266569526.m3u
+人间卫视,https://5ddce30eb4b55.streamlock.net/bltvhd/bltv1/chunklist_w511254805.m3u8
+台视新闻,http://38.64.72.148/hls/modn/list/4013/chunklist1.m3u8
+唯心电视台,https://mobile.ccdntech.com/transcoder/_definst_/vod164_Live/live/chunklist_w1177047531.m3u8
+无上师电视台,https://lbs-us1.suprememastertv.com/720p.m3u8
+纬来体育,https://epg.pw/stream/4f18dfe0593db5c686eb64ae8edaf2a9202d4d46bdc9bbde2cee27708e12ea01.m3u8
+纬来体育,https://epg.pw/stream/ab6df63b64d0cc44a1f4f029ed847a26fa54a7aebd455578fb05a63f02c22f4b.m3u8
