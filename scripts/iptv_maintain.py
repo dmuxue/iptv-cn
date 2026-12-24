@@ -595,7 +595,20 @@ def parse_m3u8_next_url(manifest_text: str, base_url: str) -> Tuple[Optional[str
     return None, False
 
 
+def _safe_url(url: str) -> str:
+    """对非 ASCII URL 做百分号编码，等价于 .NET HttpWebRequest 自动编码。"""
+    try:
+        url.encode("ascii")
+        return url
+    except UnicodeEncodeError:
+        p = urllib.parse.urlsplit(url)
+        path = urllib.parse.quote(p.path, safe="/%:@!$&'()*+,;=-._~")
+        query = urllib.parse.quote(p.query, safe="/%:@!$&'()*+,;=-._~?&=")
+        return urllib.parse.urlunsplit((p.scheme, p.netloc, path, query, p.fragment))
+
+
 def _make_request(url: str, user_agent: str = "", referer: str = "") -> urllib.request.Request:
+    url = _safe_url(url)
     headers = {
         "User-Agent": user_agent or DEFAULT_UA,
         "Accept": "*/*",
@@ -791,6 +804,8 @@ def parse_candidate_m3u(path: Path) -> Tuple[List[ChannelEntry], Dict[str, dict]
     cur_tvg_id = ""
     cur_tvg_name = ""
     cur_tvg_logo = ""
+    cur_ua = ""
+    cur_ref = ""
     for line in lines:
         line = line.strip()
         if line.startswith("#EXTINF"):
@@ -798,11 +813,20 @@ def parse_candidate_m3u(path: Path) -> Tuple[List[ChannelEntry], Dict[str, dict]
             m_id = re.search(r'tvg-id="([^"]*)"', line)
             m_tn = re.search(r'tvg-name="([^"]*)"', line)
             m_logo = re.search(r'tvg-logo="([^"]*)"', line)
+            m_ua = re.search(r'http-user-agent="([^"]*)"', line)
             cur_group = m_g.group(1) if m_g else "其他"
             cur_tvg_id = m_id.group(1) if m_id else ""
             cur_tvg_name = m_tn.group(1) if m_tn else ""
             cur_tvg_logo = m_logo.group(1) if m_logo else ""
+            cur_ua = m_ua.group(1) if m_ua else ""
+            cur_ref = ""
             cur_name = line.split(",", 1)[-1].strip() if "," in line else ""
+        elif line.startswith("#EXTVLCOPT:"):
+            opt = line[len("#EXTVLCOPT:"):]
+            if opt.lower().startswith("http-referrer="):
+                cur_ref = opt.split("=", 1)[1]
+            elif opt.lower().startswith("http-user-agent=") and not cur_ua:
+                cur_ua = opt.split("=", 1)[1]
         elif line.startswith("http") and cur_name:
             if cur_group.startswith("港澳台"):
                 region = "hmt"
@@ -813,6 +837,7 @@ def parse_candidate_m3u(path: Path) -> Tuple[List[ChannelEntry], Dict[str, dict]
             entries.append(ChannelEntry(
                 name=cur_name, url=line, source="candidates",
                 tvg_id=cur_tvg_id, tvg_name=cur_tvg_name, tvg_logo=cur_tvg_logo,
+                user_agent=cur_ua, referer=cur_ref,
                 region=region, subgroup=cur_group, display_name=cur_name,
                 norm_key=f"{cur_group}|{cur_name}",
             ))

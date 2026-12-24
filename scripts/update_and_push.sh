@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# CentOS cron 真流探测脚本：flock 防重入 + 204 代理出口探测 + 仅变更时提交推送
-# 分工：GitHub Actions 抓取合并去重分组 -> candidates/；本脚本只读 candidates/ 做真流探测 -> playlists/
+# CentOS cron 两级真流探测脚本：flock 防重入 + 直连出口 + 仅变更时提交推送
+# 分工：GitHub Actions 抓取合并去重分组 -> candidates/；本脚本只读 candidates/
+#       第一级 IPTV Checker 风格快检 -> 第二级严格拉流探测 -> playlists/
 REPO_DIR="${IPTV_REPO_DIR:-/opt/iptv-cn}"
 PYTHON_BIN="${IPTV_PYTHON:-/root/miniconda3/bin/python3}"
 LOG_FILE="${IPTV_LOG:-/var/log/iptv-cn-maintain.log}"
 LOCK_FILE="/tmp/iptv-cn-maintain.lock"
 ENV_FILE="/etc/iptv-cn.env"   # 0600 存放 GH_TOKEN / GH_USER，禁止入库
-PROBE_PROXY="${IPTV_PROXY:-http://10.0.0.204:8888}"
 
 # 日志超过 2MB 自动截断保留最后 500 行
 if [[ -f "$LOG_FILE" ]] && [[ $(stat -c%s "$LOG_FILE" 2>/dev/null || echo 0) -gt 2097152 ]]; then
@@ -16,7 +16,7 @@ if [[ -f "$LOG_FILE" ]] && [[ $(stat -c%s "$LOG_FILE" 2>/dev/null || echo 0) -gt
 fi
 
 exec >>"$LOG_FILE" 2>&1
-echo "==== [$(date '+%F %T')] IPTV 真流探测启动 (proxy=${PROBE_PROXY}) ===="
+echo "==== [$(date '+%F %T')] IPTV 两级真流探测启动 (直连出口) ===="
 
 exec 9>"$LOCK_FILE"
 if ! flock -n 9; then
@@ -49,14 +49,19 @@ if [[ -d playlists ]]; then
     cp -a playlists "$BACKUP_DIR/"
 fi
 
-if ! "$PYTHON_BIN" scripts/iptv_maintain.py \
+if ! "$PYTHON_BIN" scripts/two_stage_probe.py \
     --repo-dir "$REPO_DIR" \
-    --from-candidates candidates/iptv.m3u \
-    --proxy "$PROBE_PROXY" \
-    --max-workers "${IPTV_WORKERS:-32}" \
-    --timeout "${IPTV_TIMEOUT:-4.0}" \
-    --probe-env "centos-204-proxy"; then
-    echo "[warn] 探测/生成失败，保持现有播放列表不变"
+    --candidates candidates/iptv.m3u \
+    --out-dir playlists \
+    --stage1-workers "${IPTV_S1_WORKERS:-200}" \
+    --stage1-timeout "${IPTV_S1_TIMEOUT:-5.0}" \
+    --stage2-workers "${IPTV_S2_WORKERS:-40}" \
+    --stage2-timeout "${IPTV_S2_TIMEOUT:-4.0}" \
+    --max-ttfb-ms "${IPTV_MAX_TTFB_MS:-2000}" \
+    --min-speed-kbps "${IPTV_MIN_SPEED:-100.0}" \
+    --max-lines "${IPTV_MAX_LINES:-12}" \
+    --probe-env "centos-two-stage-direct"; then
+    echo "[warn] 两级探测/生成失败，保持现有播放列表不变"
     rm -rf "$BACKUP_DIR"
     exit 1
 fi
@@ -73,7 +78,7 @@ git config user.name "${GIT_AUTHOR_NAME:-dmuxue}"
 git config user.email "${GIT_AUTHOR_EMAIL:-dmuxue@gmail.com}"
 git add playlists/ status.json report.md README.md
 
-COMMIT_MSG="chore: auto probe playlists ($(date '+%Y-%m-%d %H:%M CST'))"
+COMMIT_MSG="chore: auto two-stage probe playlists ($(date '+%Y-%m-%d %H:%M CST'))"
 git commit -m "$COMMIT_MSG"
 
 if [[ -n "${GH_TOKEN:-}" && -n "${GH_REPO:-}" ]]; then
