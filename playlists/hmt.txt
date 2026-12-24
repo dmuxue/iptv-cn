@@ -1,10 +1,100 @@
-港澳台·香港,#genre#
-凤凰卫视中文台,http://playtv-live.ifeng.com/live/06OLEGEGM4G_audio.m3u8
-凤凰卫视中文台,http://101.35.240.114:88/phenix.php?id=fhzw
-凤凰卫视中文台,http://120.196.235.42:9901/tsfile/live/1036_1.m3u8?key=txiptv&playlive=1&authid=0
-凤凰卫视资讯台,http://playtv-live.ifeng.com/live/06OLEEWQKN4_audio.m3u8
-环球电视,http://utv1.hqtvzb.com:9999/hls/world.m3u8
-美亚C+,http://ottproxy2.ist.ooo/livehls/MOB-U1-NO/03.m3u8
+卫视,#genre#
+东森亚洲卫视,https://p2hs.vzan.com/slowlive/821481626725612419/live.m3u8
+凤凰卫视香港台,https://epg.pw/stream/5f16dc7fc8aaaed3205516c63e4a8c24bca9dbba1181684244729cf574505b0e.m3u8
+凤凰卫视香港台,http://php.jdshipin.com/TVOD/iptv.php?id=fhhk
+凤凰卫视香港台,http://r.jdshipin.com/yDoTN
+凤凰卫视香港台,http://r.jdshipin.com/NfC0f
+澳门卫视,http://61.244.22.4/ch1/ch1.live/playlist.m3u8
+澳门卫视,http://php.jdshipin.com:8880/TVOD/iptv.php?id=as
+香港卫视,https://stream1.freetv.fun/5335c88a9a7d8b74173b491f480d4f94e8d3bd596af54478106aa2399e6c7917.ctv
+香港卫视,https://stream1.freetv.fun/c751876ae5ceaa0d82b5cf2badc152342aa92a4b45bf504d12ee45966b2fc644.ctv
+香港卫视,https://stream1.freetv.fun/5335c88a9a7d8b74173b491f480d4f94e8d3bd596af54478106aa2399e6c7917.m3u8
+香港卫视,https://stream1.freetv.fun/ae7eaf28d8610cdc1651ef6a1f7dbb24b49c5a87627d0d881330afaea37a1616.m3u8
+香港卫视,http://cctvtxyh5c.liveplay.myqcloud.com/cstv/xianggangweishi_2/index.m3u8
+香港卫视,http://webcast.hkstv.tv/livestream/mutfysrq/playlist.m3u8
+香港国际财经台,https://hoytv-live-stream.hoy.tv/ch76/index-fhd.m3u8
 
-港澳台·台湾,#genre#
-纬来体育,https://epg.pw/stream/ab6df63b64d0cc44a1f4f029ed847a26fa54a7aebd455578fb05a63f02c22f4b.m3u8
+财经,#genre#
+东森财经新闻,https://raw.githubusercontent.com/ChiSheng9/iptv/master/TV03.m3u8
+
+综艺,#genre#
+TVB娱乐新闻台,http://php.jdshipin.com/TVOD/iptv.php?id=tvbylxw
+
+新闻,#genre#
+TVBS新闻台,http://61.221.215.25:8800/hls/9/index.m3u8
+TVB无线新闻,http://cdn9.163189.xyz/smt1.1.php?id=inews_twn
+三立新闻,https://raw.githubusercontent.com/ChiSheng9/iptv/master/TV32.m3u8
+三立新闻,https://stream1.freetv.fun/san-li-xin-wen-4.m3u8
+三立新闻,https://stream1.freetv.fun/san-li-xin-wen-3.m3u8
+三立新闻,https://stream1.freetv.fun/san-li-xin-wen-5.ctv
+三立新闻,https://hls-gateway.vpstv.net/streams/492922.m3u8
+东森新闻,https://gdfire2.67890123.cn:8088/live/dsxw01.m3u8
+中视新闻,https://raw.githubusercontent.com/ChiSheng9/iptv/master/TV09.m3u8
+台视新闻,http://38.64.72.148/hls/modn/list/4013/chunklist1.m3u8
+民视新闻,https://raw.githubusercontent.com/ChiSheng9/iptv/master/TV17.m3u8
+
+地方·浙江,#genre#
+杭州明珠,https://stream1.freetv.fun/hang-zhou-ming-zhu-2.ctv
+杭州明珠,https://stream1.freetv.fun/hang-zhou-ming-zhu-1.ctv
+
+其他,#genre#
+HOY TV,https://hoytv-live-stream.hoy.tv/ch77/index.m3u8
+HOY TV,http://php.jdshipin.com/TVOD/iptv.php?id=hoytv
+HOY TV,http://r.jdshipin.com/sFw4S
+HOY 资讯台,https://hoytv-live-stream.hoy.tv/ch78/index.m3u8
+RTHK31,http://php.jdshipin.com:8880/TVOD/iptv.php?id=rthk31
+RTHK32,http://php.jdshipin.com:8880/TVOD/iptv.php?id=rthk32
+TVB J1,http://cdn3.163189.xyz/live/j1/stream.m3u8
+TVB Plus,http://php.jdshipin.com/TVOD/iptv.php?id=j2
+TVB Plus,http://r.jdshipin.com/Nr5jq
+TVB Plus,http://r.jdshipin.com/ndGgS
+TVBS 亚洲台,http://38.64.72.148/hls/modn/list/4005/playlist.m3u8
+TVBS亚洲,http://38.64.72.148:80/hls/modn/list/4005/playlist.m3u8
+TVBS亚洲,http://38.64.72.148/hls/modn/list/4005/chunklist0.m3u8
+TVB无线星河,http://php.jdshipin.com:8880/smt.php?id=Xinhe
+TVB明珠台,http://cdn9.163189.xyz/smt1.1.php?id=pearl_twn
+TVB星河,http://php.jdshipin.com/TVOD/iptv.php?id=xinghe
+TVB星河,http://r.jdshipin.com/sXuuD
+TVB星河,http://r.jdshipin.com/Voac4
+TVB生活台,http://php.jdshipin.com/TVOD/iptv.php?id=tvbsh
+TVB翡翠台,http://cdn9.163189.xyz/smt1.1.php?id=jade_twn
+TVB翡翠台 1080P,http://php.jdshipin.com:8880/TVOD/iptv.php?id=fct3
+三立台湾,https://hls-gateway.vpstv.net/streams/477050.m3u8
+三立戏剧,http://61.221.215.25:8800/hls/41/index.m3u8
+东森洋片,https://hls-gateway.vpstv.net/streams/476997.m3u8
+东森洋片,http://31.43.191.125:8080/vip6821768502490/6c17bae55394/34904
+东森电影,https://stream1.freetv.fun/dong-sen-dian-ying-8.ctv
+东森电影,https://hls-gateway.vpstv.net/streams/476995.m3u8
+东森综合,https://hls-gateway.vpstv.net/streams/476987.m3u8
+东森超视,https://stream1.freetv.fun/dong-sen-chao-shi-4.m3u8
+东森超视,https://stream1.freetv.fun/dong-sen-chao-shi-2.m3u8
+东森超视,https://stream1.freetv.fun/dong-sen-chao-shi-7.ctv
+东森超视,https://stream1.freetv.fun/dong-sen-chao-shi-8.m3u8
+东森超视,http://38.64.72.148:80/hls/modn/list/2013/chunklist1.m3u8
+华丽翡翠台,http://cdn9.163189.xyz/smt1.1.php?id=Tvbjade
+华丽翡翠台,http://php.jdshipin.com/TVOD/iptv.php?id=huali2
+华丽翡翠台,http://r.jdshipin.com/thuYX
+华视,https://raw.githubusercontent.com/ChiSheng9/iptv/master/TV12.m3u8
+台湾+,https://bcovlive-a.akamaihd.net/rce33d845cb9e42dfa302c7ac345f7858/ap-northeast-1/6282251407001/playlist.m3u8
+明珠台,https://hls-gateway.vpstv.net/streams/476936.m3u8
+明珠台,http://php.jdshipin.com/TVOD/iptv.php?id=mzt2
+明珠台,http://iptv.4666888.xyz/iptv2A.php?id=29
+明珠台,http://r.jdshipin.com/ZQ4kN
+明珠台,http://r.jdshipin.com/jUx8K
+港台电视31,https://rthktv31-live.akamaized.net/hls/live/2036818/RTHKTV31/master.m3u8
+港台电视31,https://cdn5.163189.xyz/live/rthk31/stream.m3u8
+港台电视32,https://rthktv32-live.akamaized.net/hls/live/2036819/RTHKTV32/master.m3u8
+港台电视32,https://cdn5.163189.xyz/live/rthk32/stream.m3u8
+港台电视33,https://rthktv33-live.akamaized.net/hls/live/2101641/RTHKTV33/master.m3u8
+港台电视34,https://rthktv34-live.akamaized.net/hls/live/2101642/RTHKTV34/master.m3u8
+港台电视35,https://rthktv35-live.akamaized.net/hls/live/2101643/RTHKTV35/master.m3u8
+澳视澳门,http://php.jdshipin.com:8880/TVOD/iptv.php?id=asam
+澳视澳门,http://r.jdshipin.com/n2YZI
+翡翠台,http://iptv.4666888.xyz/iptv2A.php?id=34
+翡翠台,http://php.jdshipin.com:8880/TVOD/iptv.php?id=fct4
+翡翠台,http://r.jdshipin.com/qClQf
+翡翠台,http://r.jdshipin.com/qrfbg
+翡翠台,http://r.jdshipin.com/62WM7
+翡翠台,http://r.jdshipin.com/n90gt
+翡翠台,http://r.jdshipin.com/GeWKr
+翡翠台北美版,http://php.jdshipin.com:8880/TVOD/iptv.php?id=j1

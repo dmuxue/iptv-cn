@@ -1,1 +1,11 @@
 #EXTM3U x-tvg-url="http://epg.51zmt.top:8000/e.xml,https://epg.pw/xmltv/epg_CN.xml,https://raw.githubusercontent.com/gnodgl/IPTV/refs/heads/master/EPG.xml"
+#EXTINF:-1 tvg-name="韩国EBS少儿" group-title="少儿",韩国EBS少儿
+http://ebsonairios.ebs.co.kr/ebsutablet500k/tablet500k/playlist.m3u8
+#EXTINF:-1 tvg-name="上海外语" group-title="地方·上海",上海外语
+http://t.061899.xyz/tl/tl.php?id=shics
+#EXTINF:-1 tvg-name="美国之音中文" group-title="其他",美国之音中文
+https://voa-ingest.akamaized.net/hls/live/2033878/tvmc08/playlist.m3u8
+#EXTINF:-1 tvg-name="韩国电影1" group-title="其他",韩国电影1
+https://stream.ads.ottera.tv/playlist.m3u8?network_id=595
+#EXTINF:-1 tvg-name="韩国电影2" group-title="其他",韩国电影2
+https://stream.ads.ottera.tv/playlist.m3u8?network_id=743
