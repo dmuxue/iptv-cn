@@ -1,21 +1,21 @@
 {
   "version": "1.1.1",
-  "updated_at": "2026-12-24 13:09:43 +08:00",
+  "updated_at": "2026-12-24 13:22:00 +08:00",
   "probe_env": "centos-jiangsu-telecom",
-  "candidates": 2691,
-  "alive_total": 454,
-  "pass_rate": 16.9,
-  "avg_ttfb_ms": 695,
-  "avg_speed_kbps": 3181.5,
+  "candidates": 3550,
+  "alive_total": 497,
+  "pass_rate": 14.0,
+  "avg_ttfb_ms": 704,
+  "avg_speed_kbps": 3029.3,
   "counts": {
-    "hmt_channels": 13,
-    "hmt_lines": 14,
-    "mainland_channels": 330,
-    "mainland_lines": 401,
+    "hmt_channels": 15,
+    "hmt_lines": 19,
+    "mainland_channels": 347,
+    "mainland_lines": 429,
     "overseas_channels": 1,
     "overseas_lines": 1,
-    "combined_lines": 415,
-    "fast_lines": 343
+    "combined_lines": 448,
+    "fast_lines": 362
   },
   "sources": {
     "local-8081-hmt": {
@@ -51,7 +51,7 @@
     "local-8081-iptvlist-zh": {
       "status": "ok",
       "raw": 2129,
-      "kept": 488
+      "kept": 1044
     },
     "local-8081-live-zh": {
       "status": "ok",
@@ -61,7 +61,7 @@
     "local-8081-best-zh": {
       "status": "ok",
       "raw": 126,
-      "kept": 11
+      "kept": 15
     },
     "local-xteve-4gtv": {
       "status": "ok",
@@ -71,37 +71,37 @@
     "local-xteve-difang-sitv": {
       "status": "ok",
       "raw": 112,
-      "kept": 27
+      "kept": 28
     },
     "suxuang-myiptv": {
       "status": "ok",
       "raw": 1212,
-      "kept": 762
+      "kept": 862
     },
     "guovin-iptv-api": {
       "status": "ok",
       "raw": 1616,
-      "kept": 940
+      "kept": 1107
     },
     "vbskycn-iptv4": {
       "status": "ok",
       "raw": 324,
-      "kept": 53
+      "kept": 66
     },
     "wwb521-live": {
       "status": "ok",
       "raw": 140,
-      "kept": 7
+      "kept": 10
     },
     "kimentanm-aptv": {
       "status": "ok",
       "raw": 121,
-      "kept": 8
+      "kept": 10
     },
     "hujingguang-chinaiptv": {
       "status": "ok",
-      "raw": 60,
-      "kept": 32
+      "raw": 61,
+      "kept": 35
     },
     "yuechan-live": {
       "status": "ok",
@@ -111,7 +111,7 @@
     "zwc456baby-iptv-alive": {
       "status": "ok",
       "raw": 30,
-      "kept": 2
+      "kept": 9
     },
     "kakaxi-zubo": {
       "status": "ok",
@@ -136,7 +136,7 @@
     "iptv-org-cn": {
       "status": "ok",
       "raw": 159,
-      "kept": 64
+      "kept": 65
     },
     "iptv-org-zho": {
       "status": "ok",
@@ -146,7 +146,7 @@
     "vbskycn-iptv4-txt": {
       "status": "ok",
       "raw": 431,
-      "kept": 9
+      "kept": 11
     },
     "vbskycn-iptv4-live": {
       "status": "ok",
@@ -155,15 +155,15 @@
     }
   },
   "top_errors": {
-    "url_err": 1286,
-    "err": 252,
-    "timeout": 226,
-    "http_404": 167,
-    "http_403": 98,
-    "invalid_media": 37,
+    "url_err": 2306,
+    "err": 170,
+    "http_404": 163,
+    "http_403": 99,
+    "timeout": 84,
+    "invalid_media": 42,
     "http_660": 29,
-    "http_502": 26,
+    "http_502": 27,
     "http_473": 24,
-    "hls_bad_seg": 17
+    "http_500": 20
   }
 }
