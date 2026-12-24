@@ -99,7 +99,8 @@
     "173\\.208\\.234\\.146/live/",
     "yximgs\\.com/bs3/video-hls/",
     "satellitepull\\.cnr\\.cn/live/wx32nmgyygb/",
-    "\\.(mp4|flv)(\\?|$)"
+    "\\.(mp4|flv)(\\?|$)",
+    "video-hls/"
   ],
   "hk_keywords": [
     ".hk@",

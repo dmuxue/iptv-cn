@@ -16,7 +16,7 @@ if [[ -f "$LOG_FILE" ]] && [[ $(stat -c%s "$LOG_FILE" 2>/dev/null || echo 0) -gt
 fi
 
 exec >>"$LOG_FILE" 2>&1
-echo "==== [$(date '+%F %T')] IPTV 两级真流探测启动 (直连出口) ===="
+echo "==== [$(date '+%F %T')] IPTV pipeline 真源TCP抽测+分组启动 ===="
 
 exec 9>"$LOCK_FILE"
 if ! flock -n 9; then
@@ -49,19 +49,15 @@ if [[ -d playlists ]]; then
     cp -a playlists "$BACKUP_DIR/"
 fi
 
-if ! "$PYTHON_BIN" scripts/two_stage_probe.py \
+if ! "$PYTHON_BIN" scripts/pipeline_probe.py \
     --repo-dir "$REPO_DIR" \
     --candidates candidates/iptv.m3u \
     --out-dir playlists \
-    --stage1-workers "${IPTV_S1_WORKERS:-200}" \
-    --stage1-timeout "${IPTV_S1_TIMEOUT:-5.0}" \
-    --stage2-workers "${IPTV_S2_WORKERS:-40}" \
-    --stage2-timeout "${IPTV_S2_TIMEOUT:-4.0}" \
-    --max-ttfb-ms "${IPTV_MAX_TTFB_MS:-2000}" \
-    --min-speed-kbps "${IPTV_MIN_SPEED:-100.0}" \
-    --max-lines "${IPTV_MAX_LINES:-3}" \
-    --probe-env "centos-two-stage-direct"; then
-    echo "[warn] 两级探测/生成失败，保持现有播放列表不变"
+    --timeout "${IPTV_TCP_TIMEOUT:-3.0}" \
+    --max-test "${IPTV_TCP_MAX_TEST:-5}" \
+    --workers "${IPTV_TCP_WORKERS:-120}" \
+    --probe-env "centos-pipeline-tcp"; then
+    echo "[warn] pipeline 检测/分组失败，保持现有播放列表不变"
     rm -rf "$BACKUP_DIR"
     exit 1
 fi
