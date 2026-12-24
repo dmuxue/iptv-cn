@@ -1,21 +1,21 @@
 {
   "version": "1.1.1",
-  "updated_at": "2026-12-23 16:32:38 +08:00",
+  "updated_at": "2026-12-24 12:46:10 +08:00",
   "probe_env": "centos-jiangsu-telecom",
-  "candidates": 2483,
-  "alive_total": 467,
-  "pass_rate": 18.8,
-  "avg_ttfb_ms": 719,
-  "avg_speed_kbps": 3032.4,
+  "candidates": 2473,
+  "alive_total": 499,
+  "pass_rate": 20.2,
+  "avg_ttfb_ms": 711,
+  "avg_speed_kbps": 3090.5,
   "counts": {
-    "hmt_channels": 14,
-    "hmt_lines": 17,
-    "mainland_channels": 332,
-    "mainland_lines": 413,
-    "overseas_channels": 1,
-    "overseas_lines": 1,
-    "combined_lines": 430,
-    "fast_lines": 346
+    "hmt_channels": 20,
+    "hmt_lines": 24,
+    "mainland_channels": 338,
+    "mainland_lines": 424,
+    "overseas_channels": 0,
+    "overseas_lines": 0,
+    "combined_lines": 448,
+    "fast_lines": 358
   },
   "sources": {
     "local-8081-hmt": {
@@ -60,8 +60,8 @@
     },
     "vbskycn-iptv4": {
       "status": "ok",
-      "raw": 321,
-      "kept": 53
+      "raw": 324,
+      "kept": 54
     },
     "wwb521-live": {
       "status": "ok",
@@ -75,7 +75,7 @@
     },
     "hujingguang-chinaiptv": {
       "status": "ok",
-      "raw": 60,
+      "raw": 63,
       "kept": 32
     },
     "yuechan-live": {
@@ -90,8 +90,8 @@
     },
     "kakaxi-zubo": {
       "status": "ok",
-      "raw": 83,
-      "kept": 18
+      "raw": 1,
+      "kept": 0
     },
     "iptv-org-hk": {
       "status": "ok",
@@ -100,13 +100,13 @@
     },
     "iptv-org-mo": {
       "status": "ok",
-      "raw": 7,
-      "kept": 5
+      "raw": 6,
+      "kept": 4
     },
     "iptv-org-tw": {
       "status": "ok",
       "raw": 31,
-      "kept": 17
+      "kept": 16
     },
     "iptv-org-cn": {
       "status": "ok",
@@ -115,19 +115,29 @@
     },
     "iptv-org-zho": {
       "status": "ok",
-      "raw": 203,
+      "raw": 202,
       "kept": 4
+    },
+    "vbskycn-iptv4-txt": {
+      "status": "ok",
+      "raw": 431,
+      "kept": 9
+    },
+    "vbskycn-iptv4-live": {
+      "status": "ok",
+      "raw": 324,
+      "kept": 0
     }
   },
   "top_errors": {
-    "url_err": 1160,
-    "err": 238,
-    "http_404": 160,
-    "timeout": 118,
+    "url_err": 892,
+    "err": 382,
+    "timeout": 200,
+    "http_404": 169,
     "http_403": 106,
-    "invalid_media": 41,
+    "invalid_media": 40,
     "http_660": 29,
-    "http_502": 25,
+    "http_502": 26,
     "http_473": 24,
     "hls_bad_seg": 17
   }

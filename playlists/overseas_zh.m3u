@@ -1,3 +1,1 @@
 #EXTM3U x-tvg-url="http://epg.51zmt.top:8000/e.xml,https://epg.pw/xmltv/epg_CN.xml,https://raw.githubusercontent.com/gnodgl/IPTV/refs/heads/master/EPG.xml"
-#EXTINF:-1 tvg-id="ABNChina.us@SD" tvg-name="ABN 中文" tvg-logo="https://i.imgur.com/zagVLQH.png" group-title="海外·中文",ABN 中文
-https://mediaserver.abnvideos.com/streams/abnchina.m3u8
