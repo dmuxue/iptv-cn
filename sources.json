@@ -8,55 +8,55 @@
   "local_sources": [
     {
       "name": "local-8081-hmt",
-      "path": "/data/iptv/hmt.m3u",
+      "path": "local/hmt.m3u",
       "hint_region": "auto",
       "only_chinese": true
     },
     {
       "name": "local-8081-hmt-geo",
-      "path": "/data/iptv/hmt-geo.m3u",
+      "path": "local/hmt-geo.m3u",
       "hint_region": "hmt",
       "only_chinese": false
     },
     {
       "name": "local-8081-speed1",
-      "path": "/data/iptv/speed1.m3u",
+      "path": "local/speed1.m3u",
       "hint_region": "mainland",
       "only_chinese": false
     },
     {
       "name": "local-8081-all-zh",
-      "path": "/data/iptv/all.m3u",
+      "path": "local/all.m3u",
       "hint_region": "auto",
       "only_chinese": true
     },
     {
       "name": "local-8081-sports-zh",
-      "path": "/data/iptv/sports.m3u",
+      "path": "local/sports.m3u",
       "hint_region": "auto",
       "only_chinese": true
     },
     {
       "name": "local-xteve-iptv",
-      "path": "/volume1/docker/xteve/m3u/iptv.m3u",
+      "path": "local/iptv.m3u",
       "hint_region": "mainland",
       "only_chinese": false
     },
     {
       "name": "local-8081-iptvlist-zh",
-      "path": "/data/iptv/iptv_list.m3u",
+      "path": "local/iptv_list.m3u",
       "hint_region": "mainland",
       "only_chinese": true
     },
     {
       "name": "local-8081-best-zh",
-      "path": "/data/iptv/best.m3u",
+      "path": "local/best.m3u",
       "hint_region": "mainland",
       "only_chinese": true
     },
     {
       "name": "local-xteve-difang-sitv",
-      "path": "/volume1/docker/xteve/m3u/地方台和sitv.m3u",
+      "path": "local/地方台和sitv.m3u",
       "hint_region": "mainland",
       "only_chinese": false
     }

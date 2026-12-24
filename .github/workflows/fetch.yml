@@ -1,0 +1,72 @@
+name: IPTV Fetch & Sync
+
+# 分工：
+#   GitHub Actions = 抓取源 -> 合并去重分组 -> candidates/，并同步 hk129 网页
+#   CentOS cron     = 读取 candidates/ -> 真流探测（出口 10.0.0.204:8888）-> playlists/ -> push main
+# 两边写不同目录，互不覆盖。
+
+on:
+  schedule:
+    - cron: "0 0,12 * * *"   # 北京时间 08:00 / 20:00
+  workflow_dispatch:
+
+concurrency:
+  group: iptv-fetch-sync
+  cancel-in-progress: false
+
+jobs:
+  fetch-and-sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: 抓取合并去重分组 -> candidates/
+        run: |
+          python scripts/iptv_maintain.py \
+            --repo-dir "$GITHUB_WORKSPACE" \
+            --no-probe \
+            --out-dir candidates \
+            --probe-env github-actions-overseas
+
+      - name: 提交候选池
+        run: |
+          git config user.name "dmuxue"
+          git config user.email "dmuxue@gmail.com"
+          git add candidates/
+          if git diff --cached --quiet; then
+            echo "[ok] 候选池无变化"
+          else
+            git commit -m "chore: refresh candidates pool ($(date -u +%F\ %H:%M\ UTC))"
+            git pull --rebase origin main || true
+            git push origin main
+          fi
+
+      - name: 生成网页数据并同步 hk129
+        env:
+          HK129_KEY: ${{ secrets.HK129_KEY }}
+          HK129_HOST: ${{ secrets.HK129_HOST }}
+          HK129_PORT: ${{ secrets.HK129_PORT }}
+          HK129_DIR: ${{ secrets.HK129_DIR }}
+        run: |
+          if [ -z "${HK129_KEY:-}" ]; then
+            echo "[skip] 未配置 HK129_KEY secret，跳过网页同步"
+            exit 0
+          fi
+          python scripts/export_xg_json.py --repo-dir "$GITHUB_WORKSPACE" --out "$GITHUB_WORKSPACE/web/iptv_data.json"
+          echo "$HK129_KEY" > /tmp/hk129_key && chmod 600 /tmp/hk129_key
+          scp -q -i /tmp/hk129_key -P "${HK129_PORT:-57228}" -o StrictHostKeyChecking=no \
+            "$GITHUB_WORKSPACE/web/iptv_data.json" "root@${HK129_HOST}:${HK129_DIR}/.iptv_data.json.tmp"
+          scp -q -i /tmp/hk129_key -P "${HK129_PORT:-57228}" -o StrictHostKeyChecking=no \
+            "$GITHUB_WORKSPACE/web/iptv.html" "root@${HK129_HOST}:${HK129_DIR}/.iptv.html.tmp"
+          ssh -i /tmp/hk129_key -p "${HK129_PORT:-57228}" -o StrictHostKeyChecking=no \
+            "root@${HK129_HOST}" "chmod 644 '${HK129_DIR}/.iptv_data.json.tmp' '${HK129_DIR}/.iptv.html.tmp' && mv -f '${HK129_DIR}/.iptv_data.json.tmp' '${HK129_DIR}/iptv_data.json' && mv -f '${HK129_DIR}/.iptv.html.tmp' '${HK129_DIR}/iptv.html'"
+          rm -f /tmp/hk129_key
+          echo "[ok] 已同步 xg.325218.xyz/iptv.html"

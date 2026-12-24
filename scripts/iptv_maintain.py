@@ -77,10 +77,10 @@ class _SafeRedirectHandler(urllib.request.HTTPRedirectHandler):
         return super().redirect_request(req, fp, code, msg, headers, abs_url)
 
 
-def build_opener(use_insecure_ssl: bool = True) -> urllib.request.OpenerDirector:
-    """显式禁用环境变量代理，防止残留代理导致误判。"""
+def build_opener(use_insecure_ssl: bool = True, proxy: str = "") -> urllib.request.OpenerDirector:
+    """默认显式禁用环境变量代理；仅当显式传入 proxy 时走指定出口。"""
     handlers = [
-        urllib.request.ProxyHandler({}),
+        urllib.request.ProxyHandler({"http": proxy, "https": proxy} if proxy else {}),
         _SafeRedirectHandler(),
     ]
     if use_insecure_ssl:
@@ -611,13 +611,14 @@ def probe_entry(
     timeout: float = 4.0,
     max_ttfb_ms: int = 4000,
     min_speed_kbps: float = 30.0,
+    proxy: str = "",
 ) -> ChannelEntry:
     """真实探测单路直播流（支持 HLS 递归分片校验与 HTTP/TS/FLV 直连校验）。"""
     if not is_public_http_url(entry.url):
         entry.error = "blocked_url"
         return entry
 
-    opener = build_opener(use_insecure_ssl=True)
+    opener = build_opener(use_insecure_ssl=True, proxy=proxy)
     t_start = time.monotonic()
 
     try:
@@ -778,7 +779,48 @@ def fetch_remote_source(url: str, timeout: float = 15.0) -> str:
     return raw.decode("utf-8", errors="replace")
 
 
-def collect_candidates(sources_cfg: dict, rules: dict, include_local: bool = True) -> Tuple[List[ChannelEntry], Dict[str, dict]]:
+def parse_candidate_m3u(path: Path) -> Tuple[List[ChannelEntry], Dict[str, dict]]:
+    """读取已合并去重分组的候选 m3u，还原为 ChannelEntry（供国内探测阶段消费）。"""
+    entries: List[ChannelEntry] = []
+    try:
+        lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
+    except Exception as e:
+        return [], {"candidates-m3u": {"status": f"err:{type(e).__name__}", "raw": 0, "kept": 0}}
+    cur_name = ""
+    cur_group = ""
+    cur_tvg_id = ""
+    cur_tvg_name = ""
+    cur_tvg_logo = ""
+    for line in lines:
+        line = line.strip()
+        if line.startswith("#EXTINF"):
+            m_g = re.search(r'group-title="([^"]*)"', line)
+            m_id = re.search(r'tvg-id="([^"]*)"', line)
+            m_tn = re.search(r'tvg-name="([^"]*)"', line)
+            m_logo = re.search(r'tvg-logo="([^"]*)"', line)
+            cur_group = m_g.group(1) if m_g else "其他"
+            cur_tvg_id = m_id.group(1) if m_id else ""
+            cur_tvg_name = m_tn.group(1) if m_tn else ""
+            cur_tvg_logo = m_logo.group(1) if m_logo else ""
+            cur_name = line.split(",", 1)[-1].strip() if "," in line else ""
+        elif line.startswith("http") and cur_name:
+            if cur_group.startswith("港澳台"):
+                region = "hmt"
+            elif cur_group.startswith("海外"):
+                region = "overseas"
+            else:
+                region = "mainland"
+            entries.append(ChannelEntry(
+                name=cur_name, url=line, source="candidates",
+                tvg_id=cur_tvg_id, tvg_name=cur_tvg_name, tvg_logo=cur_tvg_logo,
+                region=region, subgroup=cur_group, display_name=cur_name,
+                norm_key=f"{cur_group}|{cur_name}",
+            ))
+            cur_name = ""
+    return entries, {"candidates-m3u": {"status": "ok", "raw": len(entries), "kept": len(entries)}}
+
+
+def collect_candidates(sources_cfg: dict, rules: dict, include_local: bool = True, repo_dir: Optional[Path] = None) -> Tuple[List[ChannelEntry], Dict[str, dict]]:
     raw_entries: List[ChannelEntry] = []
     source_stats: Dict[str, dict] = {}
 
@@ -786,6 +828,8 @@ def collect_candidates(sources_cfg: dict, rules: dict, include_local: bool = Tru
         for src in sources_cfg.get("local_sources", []):
             name = src["name"]
             path = Path(src["path"])
+            if not path.is_absolute() and repo_dir is not None:
+                path = repo_dir / path
             if not path.exists():
                 source_stats[name] = {"status": "missing", "raw": 0, "kept": 0}
                 continue
@@ -1002,6 +1046,10 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     parser.add_argument("--force", action="store_true", help="忽略防误清空保护门槛")
     parser.add_argument("--min-alive-ratio", type=float, default=0.3, help="低于上次存活数该比例时拒绝覆盖")
     parser.add_argument("--probe-env", default="domestic-linux", help="探测环境标识")
+    parser.add_argument("--proxy", default="", help="真流探测出口代理（如 http://10.0.0.204:8888），默认禁代理")
+    parser.add_argument("--no-probe", action="store_true", help="跳过探测，抓取合并去重分组后直接输出（GitHub Actions 用）")
+    parser.add_argument("--out-dir", default="playlists", help="输出 playlists 的子目录名（GitHub 用 candidates，避免覆盖探测版）")
+    parser.add_argument("--from-candidates", default="", help="从已分组候选 m3u 读取（国内探测阶段用，跳过抓源）")
     args = parser.parse_args(argv)
 
     repo_dir = Path(args.repo_dir).resolve()
@@ -1009,7 +1057,14 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     rules = json.loads((repo_dir / "config" / "channel_rules.json").read_text(encoding="utf-8"))
 
     print(f"[iptv-cn v{VERSION}] 开始收集候选直播源...")
-    candidates, source_stats = collect_candidates(sources_cfg, rules, include_local=not args.no_local)
+    if args.from_candidates:
+        cand_path = Path(args.from_candidates)
+        if not cand_path.is_absolute():
+            cand_path = repo_dir / cand_path
+        candidates, source_stats = parse_candidate_m3u(cand_path)
+        print(f"[iptv-cn] 从候选池读取: {cand_path} -> {len(candidates)} 条")
+    else:
+        candidates, source_stats = collect_candidates(sources_cfg, rules, include_local=not args.no_local, repo_dir=repo_dir)
     if args.limit > 0:
         candidates = candidates[: args.limit]
     print(f"[iptv-cn] 清洗分类后候选线路: {len(candidates)} 条")
@@ -1027,28 +1082,32 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     done = 0
     total = len(candidates)
 
-    print(f"[iptv-cn] 开始并发真流探测 (workers={max_workers}, timeout={args.timeout}s)...")
     t0 = time.monotonic()
-    with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers) as pool:
-        futs = [
-            pool.submit(probe_entry, e, args.timeout, max_ttfb_ms, min_speed_kbps)
-            for e in candidates
-        ]
-        for fut in concurrent.futures.as_completed(futs):
-            res = fut.result()
-            with lock:
-                done += 1
-                if res.alive:
-                    alive.append(res)
-                else:
-                    bucket = (res.error or "unknown").split(":", 1)[0]
-                    err_counts[bucket] = err_counts.get(bucket, 0) + 1
-                if done % 100 == 0 or done == total:
-                    print(f"[iptv-cn] 进度 {done}/{total} | 可播 {len(alive)} | 耗时 {int(time.monotonic()-t0)}s", flush=True)
+    if args.no_probe:
+        print(f"[iptv-cn] --no-probe 模式：跳过探测，直接输出 {len(candidates)} 条候选（GitHub Actions）")
+        alive = list(candidates)
+    else:
+        print(f"[iptv-cn] 开始并发真流探测 (workers={max_workers}, timeout={args.timeout}s, proxy={args.proxy or '直连'})...")
+        with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers) as pool:
+            futs = [
+                pool.submit(probe_entry, e, args.timeout, max_ttfb_ms, min_speed_kbps, args.proxy)
+                for e in candidates
+            ]
+            for fut in concurrent.futures.as_completed(futs):
+                res = fut.result()
+                with lock:
+                    done += 1
+                    if res.alive:
+                        alive.append(res)
+                    else:
+                        bucket = (res.error or "unknown").split(":", 1)[0]
+                        err_counts[bucket] = err_counts.get(bucket, 0) + 1
+                    if done % 100 == 0 or done == total:
+                        print(f"[iptv-cn] 进度 {done}/{total} | 可播 {len(alive)} | 耗时 {int(time.monotonic()-t0)}s", flush=True)
 
     # 防误清空保护
     status_path = repo_dir / "status.json"
-    if status_path.exists() and not args.force and not args.dry_run and args.limit == 0:
+    if status_path.exists() and not args.force and not args.dry_run and args.limit == 0 and not args.no_probe and not args.from_candidates:
         try:
             prev = json.loads(status_path.read_text(encoding="utf-8"))
             prev_alive = int(prev.get("alive_total", 0))
@@ -1066,7 +1125,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         print("[iptv-cn] 错误：0 条可播线路，拒绝覆盖", file=sys.stderr)
         return 4
 
-    max_lines = int(rules.get("max_lines_per_channel", 2))
+    max_lines = 9999 if args.no_probe else int(rules.get("max_lines_per_channel", 2))
     subgroup_order = rules.get("subgroup_order", [])
     epg_urls = sources_cfg.get("epg_urls", [])
 
@@ -1118,7 +1177,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         print("[iptv-cn] dry-run 模式，未写入文件。")
         return 0
 
-    pl_dir = repo_dir / "playlists"
+    pl_dir = repo_dir / args.out_dir
     atomic_write(pl_dir / "iptv.m3u", render_m3u(combined_main, epg_urls))
     atomic_write(pl_dir / "iptv.txt", render_txt(combined_main))
     atomic_write(pl_dir / "fast.m3u", render_m3u(fast_main, epg_urls))
@@ -1128,9 +1187,10 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     atomic_write(pl_dir / "mainland.txt", render_txt(mainland_list))
     atomic_write(pl_dir / "overseas_zh.m3u", render_m3u(overseas_list, epg_urls))
     atomic_write(pl_dir / "overseas_zh.txt", render_txt(overseas_list))
-    atomic_write(status_path, json.dumps(status, ensure_ascii=False, indent=2) + "\n")
-    atomic_write(repo_dir / "report.md", build_report_md(status, combined_main, overseas_list, err_counts))
-    update_readme_stats(repo_dir / "README.md", status)
+    if args.out_dir == "playlists":
+        atomic_write(status_path, json.dumps(status, ensure_ascii=False, indent=2) + "\n")
+        atomic_write(repo_dir / "report.md", build_report_md(status, combined_main, overseas_list, err_counts))
+        update_readme_stats(repo_dir / "README.md", status)
 
     print(f"[iptv-cn] 已原子写入 {pl_dir}、status.json、report.md")
     return 0

@@ -1,0 +1,49 @@
+#EXTM3U
+#EXTINF:-1 group-title="央视频道" tvg-name="CCTV1",CCTV1
+http://60.220.163.54:4022/rtp/226.0.2.153:9136
+#EXTINF:-1 group-title="央视频道" tvg-name="风云音乐",风云音乐
+http://60.220.163.54:4022/rtp/226.0.2.220:9672
+#EXTINF:-1 group-title="央视频道" tvg-name="CCTV13",CCTV13
+http://60.220.163.54:4022/rtp/226.0.2.165:9232
+#EXTINF:-1 group-title="央视频道" tvg-name="CCTV4",CCTV4
+http://60.220.163.54:4022/rtp/226.0.2.156:9160
+#EXTINF:-1 group-title="央视频道" tvg-name="风云剧场",风云剧场
+http://60.220.163.54:4022/rtp/226.0.2.227:9728
+#EXTINF:-1 group-title="央视频道" tvg-name="第一剧场",第一剧场
+http://60.220.163.54:4022/rtp/226.0.2.221:9680
+#EXTINF:-1 group-title="央视频道" tvg-name="女性时尚",女性时尚
+http://60.220.163.54:4022/rtp/226.0.2.226:9720
+#EXTINF:-1 group-title="央视频道" tvg-name="CCTV6",CCTV6
+http://60.220.163.54:4022/rtp/226.0.2.210:9592
+#EXTINF:-1 group-title="央视频道" tvg-name="CCTV17",CCTV17
+http://60.220.163.54:4022/rtp/226.0.2.170:9272
+#EXTINF:-1 group-title="央视频道" tvg-name="兵器科技",兵器科技
+http://60.220.163.54:4022/rtp/226.0.2.223:9696
+#EXTINF:-1 group-title="央视频道" tvg-name="世界地理",世界地理
+http://60.220.163.54:4022/rtp/226.0.2.222:9688
+#EXTINF:-1 group-title="央视频道" tvg-name="CCTV5+",CCTV5+
+http://60.220.163.54:4022/rtp/226.0.2.168:9256
+#EXTINF:-1 group-title="央视频道" tvg-name="CCTV3",CCTV3
+http://60.220.163.54:4022/rtp/226.0.2.208:9576
+#EXTINF:-1 group-title="央视频道" tvg-name="CCTV7",CCTV7
+http://60.220.163.54:4022/rtp/226.0.2.159:9184
+#EXTINF:-1 group-title="央视频道" tvg-name="CCTV5",CCTV5
+http://60.220.163.54:4022/rtp/226.0.2.209:9584
+#EXTINF:-1 group-title="央视频道" tvg-name="CCTV16",CCTV16
+http://60.220.163.54:4022/rtp/226.0.2.169:9264
+#EXTINF:-1 group-title="央视频道" tvg-name="CCTV8",CCTV8
+http://60.220.163.54:4022/rtp/226.0.2.211:9600
+#EXTINF:-1 group-title="央视频道" tvg-name="怀旧剧场",怀旧剧场
+http://60.220.163.54:4022/rtp/226.0.2.224:9704
+#EXTINF:-1 group-title="央视频道" tvg-name="风云足球",风云足球
+http://60.220.163.54:4022/rtp/226.0.2.225:9712
+#EXTINF:-1 group-title="央视频道" tvg-name="CCTV9",CCTV9
+http://60.220.163.54:4022/rtp/226.0.2.161:9200
+#EXTINF:-1 group-title="央视频道" tvg-name="电视指南",电视指南
+http://60.220.163.54:4022/rtp/226.0.2.218:9656
+#EXTINF:-1 group-title="央视频道" tvg-name="CCTV2",CCTV2
+http://60.220.163.54:4022/rtp/226.0.2.154:9144
+#EXTINF:-1 group-title="央视频道" tvg-name="环球奇观",环球奇观
+http://60.220.163.54:4022/rtp/226.0.2.111:8800
+#EXTINF:-1 group-title="未分类" tvg-name="2026-12-21 06:02:40",2026-12-21 06:02:40
+http://kakaxi.indevs.in/LOGO/Disclaimer.mp4
