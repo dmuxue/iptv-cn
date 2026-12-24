@@ -127,6 +127,18 @@
       "url": "https://iptv-org.github.io/iptv/languages/zho.m3u",
       "hint_region": "auto",
       "only_chinese": true
+    },
+    {
+      "name": "vbskycn-iptv4-txt",
+      "url": "https://live.zbds.top/tv/iptv4.txt",
+      "hint_region": "auto",
+      "only_chinese": false
+    },
+    {
+      "name": "vbskycn-iptv4-live",
+      "url": "https://live.zbds.top/tv/iptv4.m3u",
+      "hint_region": "auto",
+      "only_chinese": false
     }
   ]
 }
