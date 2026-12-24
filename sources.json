@@ -112,7 +112,7 @@
     },
     {
       "name": "kakaxi-zubo",
-      "url": "https://raw.githubusercontent.com/kakaxi-1/zubo/main/IPTV.txt",
+      "url": "https://raw.githubusercontent.com/kakaxi-1/zubo/main/itvlist.txt",
       "hint_region": "mainland",
       "only_chinese": false
     },
