@@ -31,10 +31,17 @@ def organize_entries(entries: List[im.ChannelEntry], rules: dict) -> Tuple[List[
     返回 (整理后条目, 剔除记录)。
     """
     aliases = rules.get("name_aliases", {})
+    exclude_name_res = [re.compile(pat, re.IGNORECASE) for pat in rules.get("exclude_name_patterns", [])]
+    exclude_url_res = [re.compile(pat, re.IGNORECASE) for pat in rules.get("exclude_url_patterns", [])]
     kept: List[im.ChannelEntry] = []
     dropped: List[str] = []
     for e in entries:
         name = e.display_name.strip()
+        # 规则层保险：排除非直播/点播/慢直播等（候选池未重跑时立即生效）
+        if (any(rx.search(e.name) or rx.search(e.group_raw) for rx in exclude_name_res)
+                or any(rx.search(e.url) for rx in exclude_url_res)):
+            dropped.append(f"{name} (excluded)")
+            continue
         # 剔除明显脏频道名：CCTV 后跟 4 位以上数字（如 CCTV20241 伪直播流）
         if re.match(r"^CCTV\s*-?\s*\d{4,}", name, re.IGNORECASE):
             dropped.append(f"{name} (bad_cctv_num)")
@@ -103,6 +110,15 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     if not cand.is_absolute():
         cand = repo_dir / cand
     entries = qc.parse_candidate_m3u_full(cand)
+    # 级前过滤：按排除规则剔除慢直播/点播/非直播，避免浪费两级探测
+    _en = [re.compile(pat, re.IGNORECASE) for pat in rules.get("exclude_name_patterns", [])]
+    _eu = [re.compile(pat, re.IGNORECASE) for pat in rules.get("exclude_url_patterns", [])]
+    _pre = [e for e in entries if not (any(rx.search(e.name) or rx.search(e.group_raw) for rx in _en)
+                                       or any(rx.search(e.url) for rx in _eu))]
+    _excluded = len(entries) - len(_pre)
+    if _excluded:
+        print(f"[two-stage] 级前排除非直播/点播 {_excluded} 条", flush=True)
+    entries = _pre
     if not entries:
         print("[two-stage] 错误：候选池为空", file=sys.stderr)
         return 2
