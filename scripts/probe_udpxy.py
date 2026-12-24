@@ -46,7 +46,18 @@ MCAST_RE = re.compile(r"((?:22[4-9]|23\d)\.\d+\.\d+\.\d+:\d+)")
 ATTR_RE = re.compile(r'([\w-]+)="([^"]*)"')
 CCTV_NUM_RE = re.compile(r"^CCTV[\s-]*(\d+\+?)(?=\D|$)", re.IGNORECASE)
 
-GROUP_ORDER = ["央视", "卫视", "地方", "少儿", "教育", "数字付费", "购物", "其他"]
+GROUP_ORDER = ["大陆·央视", "大陆·卫视", "大陆·地方", "大陆·少儿教育", "大陆·数字付费", "大陆·体育", "大陆·其他"]
+
+_GROUP_STD = {
+    "央视": "大陆·央视",
+    "卫视": "大陆·卫视",
+    "地方": "大陆·地方",
+    "少儿": "大陆·少儿教育",
+    "教育": "大陆·少儿教育",
+    "数字付费": "大陆·数字付费",
+    "购物": "大陆·其他",
+    "其他": "大陆·其他",
+}
 
 
 @dataclass
@@ -83,24 +94,24 @@ def is_valid_ts(data: bytes) -> bool:
 
 def normalize_group(name: str, raw_group: str = "") -> str:
     rg = (raw_group or "").strip()
-    if rg in GROUP_ORDER:
-        return rg
+    if rg in _GROUP_STD:
+        return _GROUP_STD[rg]
     n = name.upper()
     if "CCTV" in n or "CGTN" in n or "央视" in n:
-        return "央视"
+        return "大陆·央视"
     if "卫视" in name and "教育" not in name:
-        return "卫视"
+        return "大陆·卫视"
     if any(k in name for k in ("卡通", "少儿", "优漫", "金鹰卡通", "卡酷")):
-        return "少儿"
+        return "大陆·少儿教育"
     if any(k in name for k in ("CETV", "教育")):
-        return "教育"
+        return "大陆·少儿教育"
     if any(k in name for k in ("购物", "风尚", "环球购物")):
-        return "购物"
+        return "大陆·其他"
     if any(
         k in name
         for k in ("江苏城市", "江苏综艺", "江苏体育", "江苏影视", "江苏新闻", "南京", "南通", "苏州", "无锡")
     ):
-        return "地方"
+        return "大陆·地方"
     if any(
         k in name
         for k in (
@@ -109,14 +120,14 @@ def normalize_group(name: str, raw_group: str = "") -> str:
             "风云", "兵器", "地理", "怀旧", "女性时尚", "电视指南",
         )
     ):
-        return "数字付费"
+        return "大陆·数字付费"
     if "央行" in name or "央视" in rg:
-        return "央视"
+        return "大陆·央视"
     if "卫视" in rg:
-        return "卫视"
+        return "大陆·卫视"
     if "数字" in rg:
-        return "数字付费"
-    return "其他"
+        return "大陆·数字付费"
+    return "大陆·其他"
 
 
 def split_extinf(line: str) -> Tuple[Dict[str, str], str]:
