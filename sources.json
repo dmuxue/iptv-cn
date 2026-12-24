@@ -41,6 +41,24 @@
       "path": "/volume1/docker/xteve/m3u/iptv.m3u",
       "hint_region": "mainland",
       "only_chinese": false
+    },
+    {
+      "name": "local-8081-iptvlist-zh",
+      "path": "/data/iptv/iptv_list.m3u",
+      "hint_region": "mainland",
+      "only_chinese": true
+    },
+    {
+      "name": "local-8081-best-zh",
+      "path": "/data/iptv/best.m3u",
+      "hint_region": "mainland",
+      "only_chinese": true
+    },
+    {
+      "name": "local-xteve-difang-sitv",
+      "path": "/volume1/docker/xteve/m3u/地方台和sitv.m3u",
+      "hint_region": "mainland",
+      "only_chinese": false
     }
   ],
   "remote_sources": [
