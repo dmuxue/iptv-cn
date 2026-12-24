@@ -16,14 +16,42 @@ import json
 import re
 import socket
 import sys
-import threading
 import time
 from pathlib import Path
-from typing import Dict, List, Optional, Sequence
+from typing import Dict, List, Optional, Sequence, Tuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import iptv_maintain as im
 import quick_check as qc
+
+
+def organize_entries(entries: List[im.ChannelEntry], rules: dict) -> Tuple[List[im.ChannelEntry], List[str]]:
+    """整理频道：规范显示名、清理脏名与垃圾 tvg-id、重算 norm_key。
+
+    返回 (整理后条目, 剔除记录)。
+    """
+    aliases = rules.get("name_aliases", {})
+    kept: List[im.ChannelEntry] = []
+    dropped: List[str] = []
+    for e in entries:
+        name = e.display_name.strip()
+        # 剔除明显脏频道名：CCTV 后跟 4 位以上数字（如 CCTV20241 伪直播流）
+        if re.match(r"^CCTV\s*-?\s*\d{4,}", name, re.IGNORECASE):
+            dropped.append(f"{name} (bad_cctv_num)")
+            continue
+        # 规范化显示名（统一 CCTV 编号、去多余 HD/FHD、去别名）
+        norm_name = im.normalize_display_name(name, aliases)
+        if norm_name != name:
+            e.display_name = norm_name
+            e.name = norm_name
+            e.tvg_name = norm_name if e.tvg_name else ""
+        # 用规范化后的名字重算 norm_key，合并 CGTN 英语 / CGTN英语 等同类写法
+        e.norm_key = f"{e.subgroup}|{im.make_norm_key(norm_name)}"
+        # 清理垃圾 tvg-id：纯数字、"20"/"1"/"6140" 之类无意义 ID
+        if e.tvg_id and (e.tvg_id.isdigit() or len(e.tvg_id) < 2):
+            e.tvg_id = ""
+        kept.append(e)
+    return kept, dropped
 
 
 def stage2_probe(entry: im.ChannelEntry, timeout: float, max_ttfb_ms: int, min_speed_kbps: float) -> im.ChannelEntry:
@@ -58,7 +86,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     ap.add_argument("--stage2-workers", type=int, default=40)
     ap.add_argument("--max-ttfb-ms", type=int, default=2000, help="stage2 首包延迟上限(ms)")
     ap.add_argument("--min-speed-kbps", type=float, default=100.0, help="stage2 最低带宽(KB/s)")
-    ap.add_argument("--max-lines", type=int, default=12, help="每频道最多保留线路数")
+    ap.add_argument("--max-lines", type=int, default=3, help="每频道最多保留线路数")
     ap.add_argument("--probe-env", default="centos-two-stage-direct")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args(argv)
@@ -127,6 +155,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         print("[two-stage] 错误：第二级 0 条可播，拒绝覆盖", file=sys.stderr)
         return 4
 
+    alive, dropped = organize_entries(alive, rules)
+    if dropped:
+        print(f"[two-stage] 整理剔除脏频道名 {len(dropped)} 条: {dropped[:10]}", flush=True)
     selected_all = im.sort_entries(im.select_best_lines(alive, args.max_lines), subgroup_order)
     fast_all = im.sort_entries(im.select_best_lines(alive, 1), subgroup_order)
     hmt_list = [e for e in selected_all if e.region == "hmt"]

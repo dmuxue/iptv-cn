@@ -59,7 +59,7 @@ if ! "$PYTHON_BIN" scripts/two_stage_probe.py \
     --stage2-timeout "${IPTV_S2_TIMEOUT:-4.0}" \
     --max-ttfb-ms "${IPTV_MAX_TTFB_MS:-2000}" \
     --min-speed-kbps "${IPTV_MIN_SPEED:-100.0}" \
-    --max-lines "${IPTV_MAX_LINES:-12}" \
+    --max-lines "${IPTV_MAX_LINES:-3}" \
     --probe-env "centos-two-stage-direct"; then
     echo "[warn] 两级探测/生成失败，保持现有播放列表不变"
     rm -rf "$BACKUP_DIR"
