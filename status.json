@@ -1,40 +1,40 @@
 {
   "version": "1.1.1",
-  "updated_at": "2026-12-25 00:18:12 +08:00",
+  "updated_at": "2026-12-25 00:21:54 +08:00",
   "probe_env": "centos-two-stage-direct",
-  "candidates": 3018,
-  "stage1_alive": 801,
-  "alive_total": 513,
-  "pass_rate": 17.0,
-  "avg_ttfb_ms": 474,
-  "avg_speed_kbps": 6603.3,
+  "candidates": 3011,
+  "stage1_alive": 798,
+  "alive_total": 530,
+  "pass_rate": 17.6,
+  "avg_ttfb_ms": 375,
+  "avg_speed_kbps": 6547.9,
   "counts": {
-    "hmt_channels": 7,
-    "hmt_lines": 11,
-    "mainland_channels": 339,
-    "mainland_lines": 474,
+    "hmt_channels": 5,
+    "hmt_lines": 7,
+    "mainland_channels": 335,
+    "mainland_lines": 482,
     "overseas_channels": 0,
     "overseas_lines": 0,
-    "combined_lines": 485,
-    "fast_lines": 346
+    "combined_lines": 489,
+    "fast_lines": 340
   },
   "sources": {
     "candidates-m3u": {
       "status": "ok",
-      "raw": 3018,
-      "kept": 3018
+      "raw": 3011,
+      "kept": 3011
     }
   },
   "top_errors": {
-    "URLError": 1467,
-    "http_404": 201,
-    "ConnectionResetError": 120,
-    "http_403": 115,
-    "hls_slow_speed": 77,
-    "error_page": 55,
-    "timeout": 54,
-    "url_err": 46,
-    "hls_slow_ttfb": 43,
-    "RemoteDisconnected": 40
+    "URLError": 1474,
+    "http_404": 203,
+    "ConnectionResetError": 121,
+    "http_403": 119,
+    "hls_slow_speed": 54,
+    "error_page": 53,
+    "timeout": 50,
+    "hls_slow_ttfb": 48,
+    "RemoteDisconnected": 43,
+    "url_err": 43
   }
 }
