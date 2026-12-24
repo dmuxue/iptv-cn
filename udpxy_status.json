@@ -1,6 +1,6 @@
 {
   "version": "1.0.1",
-  "updated_at": "2026-12-24 12:52:07 +08:00",
+  "updated_at": "2026-12-24 13:15:38 +08:00",
   "udpxy": "http://10.0.0.1:8888/rtp",
   "prefix": "239.49.",
   "candidates": 119,
@@ -8,7 +8,7 @@
   "dead": 118,
   "pass_rate": 0.8,
   "avg_ttfb_ms": 17,
-  "avg_speed_kbps": 1068.9,
+  "avg_speed_kbps": 1063.9,
   "sources": {
     "local-live.m3u": 96,
     "114_227_172_江苏电信.m3u": 66,
