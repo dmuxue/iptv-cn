@@ -1,8 +1,16 @@
 少儿,#genre#
 韩国EBS少儿,http://ebsonairios.ebs.co.kr/ebsutablet500k/tablet500k/playlist.m3u8
 
+影视,#genre#
+NewTV 海外剧场,http://[2409:8087:1a01:df::7005]:80/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221225671/index.m3u8
+
+新闻,#genre#
+日本全天新闻,https://n24-cdn-live.ntv.co.jp/ch01/index_high.m3u8
+
 地方·上海,#genre#
 上海外语,http://t.061899.xyz/tl/tl.php?id=shics
+上海外语,http://[2409:8087:5e01:24::16]:6610/000000001000/2000000002000000001/index.m3u8?stbId=3&livemode=1&HlsProfileId=&channel-id=hnbblive&Contentid=2000000002000000001&IASHttpSessionId=OTT19019320240419154124000281
+上海外语,http://111.22.153.159:35455/itv/2000000002000000001.m3u8?cdn=hnbblive
 
 其他,#genre#
 美国之音中文,https://voa-ingest.akamaized.net/hls/live/2033878/tvmc08/playlist.m3u8
