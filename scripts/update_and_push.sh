@@ -16,7 +16,7 @@ if [[ -f "$LOG_FILE" ]] && [[ $(stat -c%s "$LOG_FILE" 2>/dev/null || echo 0) -gt
 fi
 
 exec >>"$LOG_FILE" 2>&1
-echo "==== [$(date '+%F %T')] IPTV pipeline 真源TCP抽测+分组启动 ===="
+echo "==== [$(date '+%F %T')] IPTV 采集+分组启动（无探活） ===="
 
 exec 9>"$LOCK_FILE"
 if ! flock -n 9; then
@@ -53,11 +53,8 @@ if ! "$PYTHON_BIN" scripts/pipeline_probe.py \
     --repo-dir "$REPO_DIR" \
     --candidates candidates/iptv.m3u \
     --out-dir playlists \
-    --timeout "${IPTV_TCP_TIMEOUT:-3.0}" \
-    --max-test "${IPTV_TCP_MAX_TEST:-5}" \
-    --workers "${IPTV_TCP_WORKERS:-120}" \
-    --probe-env "centos-pipeline-tcp"; then
-    echo "[warn] pipeline 检测/分组失败，保持现有播放列表不变"
+    --probe-env "centos-collect-group"; then
+    echo "[warn] pipeline 采集/分组失败，保持现有播放列表不变"
     rm -rf "$BACKUP_DIR"
     exit 1
 fi

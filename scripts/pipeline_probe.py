@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""IPTV 真源检测 + 分组（移植自 ubantu pipeline.py）"""
-import re, json, os, time, socket
+"""IPTV 采集 + 分组（无探活，分组规则移植自 ubantu pipeline.py）"""
+import re, json, os, time
 from collections import OrderedDict, Counter
 
 BASE = "https://iptv.cqshushu.com"
-import concurrent.futures
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/120.0 Safari/537.36")
 CHROME = "/usr/bin/google-chrome"
@@ -150,32 +149,12 @@ def classify(name):
     if any(k in name for k in DOC_KW): return "纪录"
     return "其他"
 
-def test_reachable(urls, timeout=3, max_test=5):
-    n = 0
-    for _, u in urls:
-        if n >= max_test:
-            break
-        n += 1
-        m = re.search(r"https?://([^/:]+)(?::(\d+))?", u)
-        if not m:
-            continue
-        host, port = m.group(1), int(m.group(2) or 80)
-        try:
-            s = socket.create_connection((host, port), timeout=timeout)
-            s.close()
-            return True
-        except Exception:
-            continue
-    return False
-
-
 # ============ 候选池读取 / 渲染 ============
 import argparse
 import datetime as dt
 import sys
 import urllib.parse
 from pathlib import Path
-from collections import defaultdict
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_DIR = SCRIPT_DIR.parent
@@ -217,43 +196,6 @@ def parse_candidates(path):
     return out
 
 
-def host_port(url):
-    try:
-        p = urllib.parse.urlparse(url)
-        if p.scheme not in ("http", "https") or not p.hostname:
-            return None
-        return (p.hostname, p.port or (443 if p.scheme == "https" else 80))
-    except Exception:
-        return None
-
-
-def detect_alive(entries, timeout=3, max_test=5, workers=120):
-    """pipeline.py 规则：按 host:port 聚合，抽前 max_test 条做 TCP 连通，任一通=整组可观看。"""
-    groups = defaultdict(list)
-    for e in entries:
-        hp = host_port(e["url"])
-        if hp:
-            groups[hp].append(e)
-    alive = []
-    done = 0
-    total = len(groups)
-    with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as ex:
-        futs = {ex.submit(test_reachable, [(x["name"], x["url"]) for x in chans], timeout, max_test): hp
-                for hp, chans in groups.items()}
-        for fut in concurrent.futures.as_completed(futs):
-            hp = futs[fut]
-            done += 1
-            try:
-                ok = fut.result()
-            except Exception:
-                ok = False
-            if ok:
-                alive.extend(groups[hp])
-            if done % 200 == 0 or done == total:
-                print(f"[detect] {done}/{total} 主机组 | 可观看 {len(alive)} 条", flush=True)
-    return alive
-
-
 def make_entry(name, url, group):
     e = im.ChannelEntry(name=name, url=url, source="pipeline")
     e.display_name = name
@@ -279,13 +221,10 @@ def region_of(name):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="pipeline.py 检测+分组（读候选池）")
+    ap = argparse.ArgumentParser(description="pipeline.py 采集+分组（无探活，读候选池）")
     ap.add_argument("--repo-dir", default=str(REPO_DIR))
     ap.add_argument("--candidates", default="candidates/iptv.m3u")
     ap.add_argument("--out-dir", default="playlists")
-    ap.add_argument("--timeout", type=float, default=3.0)
-    ap.add_argument("--max-test", type=int, default=5)
-    ap.add_argument("--workers", type=int, default=120)
     ap.add_argument("--probe-env", default="centos-pipeline-tcp")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args(argv)
@@ -306,10 +245,11 @@ def main(argv=None):
     print(f"[pipeline] 候选 {len(raw)} -> 级前排除 {len(raw)-len(entries)} -> 待检 {len(entries)}", flush=True)
 
     t0 = time.monotonic()
-    alive = detect_alive(entries, args.timeout, args.max_test, args.workers)
-    print(f"[pipeline] TCP 抽测可观看 {len(alive)}/{len(entries)} | 耗时 {time.monotonic()-t0:.1f}s", flush=True)
+    # 已移除探活：级前排除后直接进入分组
+    alive = entries
+    print(f"[pipeline] 跳过探活，直接进入分组：{len(alive)} 条", flush=True)
     if not alive:
-        print("[pipeline] 错误：0 条可观看，拒绝覆盖", file=sys.stderr)
+        print("[pipeline] 错误：0 条候选，拒绝覆盖", file=sys.stderr)
         return 4
 
     # normalize + classify + 同名多线路模糊合并（pipeline.py 原逻辑）
@@ -374,7 +314,7 @@ def main(argv=None):
         "sources": {"candidates-m3u": {"status": "ok", "raw": len(raw), "kept": len(entries)}},
         "top_errors": {},
     }
-    print(f"[pipeline] 汇总：候选 {len(raw)} -> 排除 {len(raw)-len(entries)} -> TCP可观看 {len(alive)} -> 精选 {len(selected)}", flush=True)
+    print(f"[pipeline] 汇总：候选 {len(raw)} -> 排除 {len(raw)-len(entries)} -> 分组 {len(selected)}", flush=True)
     for g, n in sorted(stat.items(), key=lambda x: -x[1]):
         print(f"  {g}: {n}", flush=True)
 

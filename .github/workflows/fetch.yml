@@ -2,7 +2,7 @@ name: IPTV Fetch & Sync
 
 # 分工：
 #   GitHub Actions = 抓取源 -> 合并去重分组 -> candidates/，并同步 hk129 网页
-#   CentOS cron     = 读取 candidates/ -> 真流探测（出口 10.0.0.204:8888）-> playlists/ -> push main
+#   CentOS cron     = 读取 candidates/ -> 排除+分组（无探活）-> playlists/ -> push main
 # 两边写不同目录，互不覆盖。
 
 on:
