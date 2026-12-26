@@ -1,6 +1,6 @@
 {
   "version": "1.1.1",
-  "updated_at": "2026-12-26 08:30:03 +08:00",
+  "updated_at": "2026-12-26 20:30:03 +08:00",
   "probe_env": "centos-collect-group",
   "candidates": 3019,
   "stage1_alive": 2961,
