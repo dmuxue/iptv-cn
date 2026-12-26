@@ -14,6 +14,11 @@ concurrency:
   group: iptv-fetch-sync
   cancel-in-progress: false
 
+# 仓库默认 GITHUB_TOKEN 为 read-only（2026-12-25 起三次 schedule 均 403），
+# 显式授予写权限用于推送 candidates/
+permissions:
+  contents: write
+
 jobs:
   fetch-and-sync:
     runs-on: ubuntu-latest
