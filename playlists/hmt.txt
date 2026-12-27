@@ -54,6 +54,9 @@ TVB无线新闻（备用）,http://erp.giihgtidg.com:8080/live/wxxw01.m3u8
 杭州明珠,https://stream1.freetv.fun/hang-zhou-ming-zhu-1.ctv
 
 其他,#genre#
+HOY 76,http://70.39.201.210/gatt?id=gat%3A%3Ahoy76
+HOY 77,http://70.39.201.210/gatt?id=gat%3A%3Ahoy77
+HOY 78,http://70.39.201.210/gatt?id=gat%3A%3Ahoy78
 HOY TV,https://hoytv-live-stream.hoy.tv/ch77/index.m3u8
 HOY TV,http://r.jdshipin.com/sFw4S
 HOY TV,http://php.jdshipin.com/TVOD/iptv.php?id=hoytv
