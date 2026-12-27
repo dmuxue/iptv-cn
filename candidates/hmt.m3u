@@ -401,16 +401,12 @@ http://cdn6.163189.xyz/163189/amzy
 https://cdn4.skygo.mn/live/disk1/Lotus/HLSv3-FTA/Lotus.m3u8
 #EXTINF:-1 tvg-id="莲花卫视" tvg-name="莲花卫视" tvg-logo="https://gitee.com/suxuang/TVlogo/raw/main/img/Lotus.png" group-title="港澳台·澳门",莲花卫视
 http://live-hls.macaulotustv.com/lotustv/macaulotustv.m3u8
-#EXTINF:-1 tvg-id="AXNAsia.sg@Taiwan" tvg-name="AXN Asia Taiwan" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/AXN_logo_%282015%29.svg/960px-AXN_logo_%282015%29.svg.png" group-title="港澳台·台湾",AXN Asia Taiwan
-http://125.227.210.55:4050/VideoInput/play.ts
 #EXTINF:-1 tvg-id="CGNTVChinese.tw@SD" tvg-name="CGNTV 中文台" tvg-logo="https://i.imgur.com/bPoPAbR.png" group-title="港澳台·台湾",CGNTV 中文台
 https://d3e05csss9c272.cloudfront.net/out/v1/f0bf71c57581470fb9379f603e8f5d83/CGNWebLiveCN.m3u8
 #EXTINF:-1 tvg-id="CTiEntertainment.tw@SD" tvg-name="CTi Entertainment" tvg-logo="https://i.imgur.com/FLzDLMv.png" group-title="港澳台·台湾",CTi Entertainment
 http://70.39.201.210/gatt?id=gat%3A%3Acti-yule
 #EXTINF:-1 tvg-id="CTiVariety.tw@SD" tvg-name="CTi Variety" tvg-logo="https://i.imgur.com/tqsKObw.png" group-title="港澳台·台湾",CTi Variety
 http://23.237.10.66:16372
-#EXTINF:-1 tvg-id="CinemaxAsia.sg@Taiwan" tvg-name="Cinemax Asia Taiwan" tvg-logo="https://i.imgur.com/c8crJfA.png" group-title="港澳台·台湾",Cinemax Asia Taiwan
-http://125.227.210.55:1001/VideoInput/play.ts
 #EXTINF:-1 tvg-id="DiscoveryAsiaTaiwan.tw@SD" tvg-name="Discovery Asia Taiwan" tvg-logo="https://i.imgur.com/foLICwL.png" group-title="港澳台·台湾",Discovery Asia Taiwan
 http://125.227.210.55:1004/VideoInput/play.ts
 #EXTINF:-1 tvg-id="EBCFinancialNews.tw@SD" tvg-name="EBC Financial News" tvg-logo="https://i.imgur.com/uFDkOhV.png" group-title="港澳台·台湾",EBC Financial News
@@ -429,8 +425,6 @@ http://seb.sason.top/ptv/ftv.php?id=ms
 http://seb.sason.top/ptv/ftv.php?id=dy
 #EXTINF:-1 tvg-id="FTVTaiwan.tw@SD" tvg-name="FTV Taiwan" tvg-logo="https://i.imgur.com/p108I5g.png" group-title="港澳台·台湾",FTV Taiwan
 http://seb.sason.top/ptv/ftv.php?id=tw
-#EXTINF:-1 tvg-id="HBOAsia.sg@Taiwan" tvg-name="HBO Asia Taiwan" tvg-logo="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/HBO_Asia.png/960px-HBO_Asia.png" group-title="港澳台·台湾",HBO Asia Taiwan
-http://125.227.210.55:1003/VideoInput/play.ts
 #EXTINF:-1 tvg-id="HakkaTV.tw@SD" tvg-name="Hakka TV" tvg-logo="https://i.imgur.com/1CdGSbU.png" group-title="港澳台·台湾",Hakka TV
 https://h5cul1yar48um3t.wcetv.com/hls/hakkatv.m3u8
 #EXTINF:-1 tvg-id="IndigenousTV.tw@SD" tvg-name="Indigenous TV" tvg-logo="https://i.imgur.com/vmk4F9u.png" group-title="港澳台·台湾",Indigenous TV
@@ -543,6 +537,8 @@ http://litv.zapi.us.kg/?id=4gtv-4gtv064
 https://5ddce30eb4b55.streamlock.net/bltvhd/bltv1/playlist.m3u8
 #EXTINF:-1 tvg-name="人间卫视" tvg-logo="https://gitee.com/suxuang/TVlogo/raw/main/img/BLTV.png" group-title="港澳台·台湾",人间卫视
 http://61.216.67.119:1935/bltvhd/bltv1/chunklist_w1266569526.m3u
+#EXTINF:-1 tvg-id="人间卫视" tvg-name="人间卫视" tvg-logo="https://live.zbds.top/logo/人间卫视.png" group-title="港澳台·台湾",人间卫视
+https://5ddce30eb4b55.streamlock.net/bltvhd/bltv1/chunklist_w511254805.m3u8
 #EXTINF:-1 tvg-name="八大戏剧台" tvg-logo="https://epg.pw/media/images/channel/2023/07/20/large/20230720155115252575_13.png" group-title="港澳台·台湾",八大戏剧台
 http://61.221.215.25:8800/hls/39/index.m3u8
 #EXTINF:-1 tvg-id="华视HD" tvg-name="华视" tvg-logo="https://i.imgur.com/k4fhcPl.png" group-title="港澳台·台湾",华视
