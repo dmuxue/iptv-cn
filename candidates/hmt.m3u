@@ -442,7 +442,7 @@ http://111.59.139.85:11888/tsfile/live/1220_1.m3u8?key=txiptv
 #EXTINF:-1 tvg-id="TTV.tw@SD" tvg-name="TTV (Taiwan)" tvg-logo="https://upload.wikimedia.org/wikipedia/en/thumb/3/32/TTV_2nd_logo.svg/960px-TTV_2nd_logo.svg.png" group-title="港澳台·台湾",TTV (Taiwan)
 http://162.19.247.76:22222/live/taishi/index.m3u8
 #EXTINF:-1 tvg-id="TTVNews.tw@SD" tvg-name="TTV News" tvg-logo="https://i.imgur.com/AfkK0gv.png" group-title="港澳台·台湾",TTV News
-https://live.wcetv.com/hls/master-ttvnews.m3u8
+https://hzbq8pjnoxu7ez0.wcetv.com/hls/master-ttvnews.m3u8
 #EXTINF:-1 tvg-id="TVBSAsia.tw@SD" tvg-name="TVBS 亚洲台" tvg-logo="https://i.imgur.com/4S1rkhm.png" group-title="港澳台·台湾",TVBS 亚洲台
 http://38.64.72.148/hls/modn/list/4005/playlist.m3u8
 #EXTINF:-1 tvg-id="TVBSNews.tw@SD" tvg-name="TVBS 新闻台" tvg-logo="https://i.imgur.com/171lwfg.png" group-title="港澳台·台湾",TVBS 新闻台
@@ -543,8 +543,6 @@ http://litv.zapi.us.kg/?id=4gtv-4gtv064
 https://5ddce30eb4b55.streamlock.net/bltvhd/bltv1/playlist.m3u8
 #EXTINF:-1 tvg-name="人间卫视" tvg-logo="https://gitee.com/suxuang/TVlogo/raw/main/img/BLTV.png" group-title="港澳台·台湾",人间卫视
 http://61.216.67.119:1935/bltvhd/bltv1/chunklist_w1266569526.m3u
-#EXTINF:-1 tvg-id="人间卫视" tvg-name="人间卫视" tvg-logo="https://live.zbds.top/logo/人间卫视.png" group-title="港澳台·台湾",人间卫视
-https://5ddce30eb4b55.streamlock.net/bltvhd/bltv1/chunklist_w511254805.m3u8
 #EXTINF:-1 tvg-name="八大戏剧台" tvg-logo="https://epg.pw/media/images/channel/2023/07/20/large/20230720155115252575_13.png" group-title="港澳台·台湾",八大戏剧台
 http://61.221.215.25:8800/hls/39/index.m3u8
 #EXTINF:-1 tvg-id="华视HD" tvg-name="华视" tvg-logo="https://i.imgur.com/k4fhcPl.png" group-title="港澳台·台湾",华视

@@ -221,7 +221,7 @@ Indigenous TV,http://streamipcf.akamaized.net/live/_definst_/smil:liveabr.smil/p
 PTS 3,http://111.59.139.85:11888/tsfile/live/1222_1.m3u8?key=txiptv
 SJTV,http://111.59.139.85:11888/tsfile/live/1220_1.m3u8?key=txiptv
 TTV (Taiwan),http://162.19.247.76:22222/live/taishi/index.m3u8
-TTV News,https://live.wcetv.com/hls/master-ttvnews.m3u8
+TTV News,https://hzbq8pjnoxu7ez0.wcetv.com/hls/master-ttvnews.m3u8
 TVBS 亚洲台,http://38.64.72.148/hls/modn/list/4005/playlist.m3u8
 TVBS 新闻台,http://seb.sason.top/sc/tvbsxw_fhd.m3u8
 TVBS亚洲,http://38.64.72.148:80/hls/modn/list/4005/playlist.m3u8
@@ -272,7 +272,6 @@ Videoland Sports,http://70.39.201.210/gatt?id=gat%3A%3Avideoland-sport
 中视菁采,http://litv.zapi.us.kg/?id=4gtv-4gtv064
 人间卫视,https://5ddce30eb4b55.streamlock.net/bltvhd/bltv1/playlist.m3u8
 人间卫视,http://61.216.67.119:1935/bltvhd/bltv1/chunklist_w1266569526.m3u
-人间卫视,https://5ddce30eb4b55.streamlock.net/bltvhd/bltv1/chunklist_w511254805.m3u8
 八大戏剧台,http://61.221.215.25:8800/hls/39/index.m3u8
 华视,https://raw.githubusercontent.com/ChiSheng9/iptv/master/TV12.m3u8
 华视新闻,http://litv.zapi.us.kg/?id=4gtv-4gtv052
