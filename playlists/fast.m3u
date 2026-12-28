@@ -57,8 +57,6 @@ http://122.117.71.103:8559/http/61.222.53.250:8092/upload/115/AMC_TS-1111_1.m3u8
 https://live.antenna-tv.com/kitay/index.m3u8
 #EXTINF:-1 tvg-name="ASTRO AOD" group-title="其他",ASTRO AOD
 http://cdn9.163189.xyz/smt1.1.php?id=Aodhd
-#EXTINF:-1 tvg-name="AXN Asia Taiwan" group-title="其他",AXN Asia Taiwan
-http://125.227.210.55:4050/VideoInput/play.ts
 #EXTINF:-1 tvg-name="AXS TV Now" group-title="其他",AXS TV Now
 https://dikcfc9915kp8.cloudfront.net/hls/1080p/playlist.m3u8
 #EXTINF:-1 tvg-name="Al Jazeera" group-title="其他",Al Jazeera
@@ -231,8 +229,6 @@ https://fastlive.cctvplus.com/out/v1/ca6f9297b7314a63959435028af287fc/index.m3u8
 https://fastlive.cctvplus.com/out/v1/e5288609a5e946c2882c797ef969b826/index.m3u8
 #EXTINF:-1 tvg-name="Chine Merveille" group-title="其他",Chine Merveille
 https://fastlive.cctvplus.com/out/v1/a0730029752d4af7b1e5cc03d4e9c361/index.m3u8
-#EXTINF:-1 tvg-name="Cinemax Asia Taiwan" group-title="其他",Cinemax Asia Taiwan
-http://125.227.210.55:1001/VideoInput/play.ts
 #EXTINF:-1 tvg-name="Clarity" group-title="其他",Clarity
 https://i.mjh.nz/SamsungTVPlus/USBA3800005NI.m3u8
 #EXTINF:-1 tvg-name="Close-Up China" group-title="其他",Close-Up China
@@ -301,8 +297,6 @@ http://103.172.187.30:12000/stream/mytv/null-12/master.m3u8
 https://h5cul1yar48um3t.wcetv.com/hls/gdsatellite.m3u8
 #EXTINF:-1 tvg-name="Guangxi Variety & Travel Channel" group-title="其他",Guangxi Variety & Travel Channel
 http://111.59.24.227:8181/tsfile/live/1001_1.m3u8?authid=0&key=txiptv&playlive=1
-#EXTINF:-1 tvg-name="HBO Asia Taiwan" group-title="其他",HBO Asia Taiwan
-http://125.227.210.55:1003/VideoInput/play.ts
 #EXTINF:-1 tvg-name="HOY 76" group-title="其他",HOY 76
 http://70.39.201.210/gatt?id=gat%3A%3Ahoy76
 #EXTINF:-1 tvg-name="HOY 77" group-title="其他",HOY 77
@@ -2371,8 +2365,6 @@ https://ls.qingting.fm/live/21303/64k.m3u8
 http://zjtv-wshls.homecdn.com/live/2aa16.m3u8
 #EXTINF:-1 tvg-name="镇江新闻综合" group-title="地方·江苏",镇江新闻综合
 https://live.chinacert.cftest5.cn/cnmg/live/639731783
-#EXTINF:-1 tvg-name="长子综合" group-title="其他",长子综合
-https://www.wxhcgbds.com:8081/channelTv/WXTV_1.m3u8?zshanxd
 #EXTINF:-1 tvg-name="长宁综合" group-title="其他",长宁综合
 http://cnpull.sccnfb.com:80/live/123456.m3u8
 #EXTINF:-1 tvg-name="长影频道" group-title="其他",长影频道
