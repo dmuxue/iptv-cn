@@ -1,38 +1,38 @@
 {
   "version": "1.1.1",
-  "updated_at": "2026-12-29 20:30:06 +08:00",
+  "updated_at": "2026-12-30 08:30:03 +08:00",
   "probe_env": "centos-collect-group",
-  "candidates": 2991,
-  "stage1_alive": 2990,
-  "alive_total": 2990,
+  "candidates": 2996,
+  "stage1_alive": 2995,
+  "alive_total": 2995,
   "pass_rate": 100.0,
   "avg_ttfb_ms": 0,
   "avg_speed_kbps": 0.0,
   "counts": {
     "hmt_channels": 71,
     "hmt_lines": 133,
-    "mainland_channels": 1189,
-    "mainland_lines": 2847,
+    "mainland_channels": 1190,
+    "mainland_lines": 2852,
     "overseas_channels": 7,
     "overseas_lines": 9,
-    "combined_lines": 2980,
-    "fast_lines": 1260
+    "combined_lines": 2985,
+    "fast_lines": 1261
   },
   "group_stats": {
     "央视": 292,
-    "卫视": 510,
+    "卫视": 511,
     "体育": 23,
     "付费": 274,
-    "少儿": 80,
+    "少儿": 83,
     "戏曲": 13,
-    "音乐": 6,
+    "音乐": 7,
     "纪录": 15,
     "财经": 12,
     "法治": 7,
     "综艺": 22,
     "军事": 1,
     "影视": 31,
-    "新闻": 247,
+    "新闻": 248,
     "教育": 9,
     "时尚": 1,
     "地方·上海": 23,
@@ -62,13 +62,13 @@
     "地方·陕西": 10,
     "地方·青海": 2,
     "地方·黑龙江": 26,
-    "其他": 858
+    "其他": 857
   },
   "sources": {
     "candidates-m3u": {
       "status": "ok",
-      "raw": 2991,
-      "kept": 2990
+      "raw": 2996,
+      "kept": 2995
     }
   },
   "top_errors": {}
