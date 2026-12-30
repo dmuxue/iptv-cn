@@ -49,6 +49,7 @@ NOW NEWS,http://cdn.163189.xyz/163189/now
 NU,https://raw.githubusercontent.com/ChiSheng9/iptv/master/TV10.m3u8
 NU2,https://raw.githubusercontent.com/ChiSheng9/iptv/master/TV14.m3u8
 NewsWorld,https://amg01076-lightning-amg01076c5-rakuten-us-1788.playouts.now.amagi.tv/playlist/amg01076-lightning-newsworld-rakutenus/playlist.m3u8
+Pearl,http://27.41.251.17:1080/hls/568/index.m3u8
 Phoenix Chinese Channel,http://223.110.245.139/ott.js.chinamobile.com/PLTV/3/224/3221226922/index.m3u8
 Phoenix InfoNews Channel,http://223.110.245.167/ott.js.chinamobile.com/PLTV/3/224/3221226923/index.m3u8
 RTHK31,http://php.jdshipin.com:8880/TVOD/iptv.php?id=rthk31
@@ -269,7 +270,6 @@ Videoland Sports,http://70.39.201.210/gatt?id=gat%3A%3Avideoland-sport
 中视菁采,http://litv.zapi.us.kg/?id=4gtv-4gtv064
 人间卫视,https://5ddce30eb4b55.streamlock.net/bltvhd/bltv1/playlist.m3u8
 人间卫视,http://61.216.67.119:1935/bltvhd/bltv1/chunklist_w1266569526.m3u
-人间卫视,https://5ddce30eb4b55.streamlock.net/bltvhd/bltv1/chunklist_w511254805.m3u8
 八大戏剧台,http://61.221.215.25:8800/hls/39/index.m3u8
 华视,https://raw.githubusercontent.com/ChiSheng9/iptv/master/TV12.m3u8
 华视新闻,http://litv.zapi.us.kg/?id=4gtv-4gtv052
