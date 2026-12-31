@@ -1,31 +1,31 @@
 {
   "version": "1.1.1",
-  "updated_at": "2026-12-31 08:30:04 +08:00",
+  "updated_at": "2026-12-31 20:30:04 +08:00",
   "probe_env": "centos-collect-group",
-  "candidates": 2990,
-  "stage1_alive": 2989,
-  "alive_total": 2989,
+  "candidates": 2995,
+  "stage1_alive": 2994,
+  "alive_total": 2994,
   "pass_rate": 100.0,
   "avg_ttfb_ms": 0,
   "avg_speed_kbps": 0.0,
   "counts": {
     "hmt_channels": 71,
     "hmt_lines": 133,
-    "mainland_channels": 1190,
-    "mainland_lines": 2846,
+    "mainland_channels": 1194,
+    "mainland_lines": 2851,
     "overseas_channels": 7,
     "overseas_lines": 9,
-    "combined_lines": 2979,
-    "fast_lines": 1261
+    "combined_lines": 2984,
+    "fast_lines": 1265
   },
   "group_stats": {
     "央视": 293,
-    "卫视": 510,
+    "卫视": 511,
     "体育": 23,
     "付费": 274,
     "少儿": 79,
     "戏曲": 12,
-    "音乐": 5,
+    "音乐": 7,
     "纪录": 15,
     "财经": 12,
     "法治": 7,
@@ -51,7 +51,7 @@
     "地方·江苏": 50,
     "地方·河北": 36,
     "地方·河南": 71,
-    "地方·浙江": 75,
+    "地方·浙江": 76,
     "地方·海南": 24,
     "地方·湖北": 54,
     "地方·湖南": 41,
@@ -62,13 +62,13 @@
     "地方·陕西": 10,
     "地方·青海": 2,
     "地方·黑龙江": 26,
-    "其他": 859
+    "其他": 860
   },
   "sources": {
     "candidates-m3u": {
       "status": "ok",
-      "raw": 2990,
-      "kept": 2989
+      "raw": 2995,
+      "kept": 2994
     }
   },
   "top_errors": {}
